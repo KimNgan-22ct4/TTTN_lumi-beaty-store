@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/env";
 import { sendEmail, buildOrderStatusUpdateEmail } from "@/lib/email";
 import { formatCurrency } from "@/lib/utils";
 
@@ -102,7 +103,7 @@ export async function updateOrderStatusAction(
         newStatus: status ?? oldStatus,
         paymentMethodLabel: order.paymentMethodLabel ?? "",
         grandTotal: formatCurrency(order.grandTotal),
-        accountUrl: `${process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"}/account/orders/${order.id}`,
+        accountUrl: `${getBaseUrl()}/account/orders/${order.id}`,
       }),
     }).catch((err) => console.error("[updateOrderStatusAction] Email error:", err));
   }

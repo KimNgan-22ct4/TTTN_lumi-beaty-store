@@ -6,6 +6,7 @@
   "deploy": {
     "numReplicas": 1,
     "sleep": "none",
-    "restart": "always"
+    "restart": "always",
+    "releaseCommand": "npm run railway:release"
   }
 }

@@ -19,7 +19,7 @@ function getSecret() {
     if (process.env.NODE_ENV === "production") {
       throw new Error(
         "AUTH_SECRET environment variable is not set. " +
-        "Set it to a random 32+ character string in .env.local for production."
+        "Set it to a random 32+ character string in Railway Variables or .env.local for production."
       );
     }
     // Warn once in development — do not use this string in production.

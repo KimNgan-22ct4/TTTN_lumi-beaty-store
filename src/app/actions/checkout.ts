@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { getCartData } from "@/lib/store";
 import { checkCartStock } from "@/lib/commerce";
+import { getBaseUrl } from "@/lib/env";
 import { contactInfoSchema } from "@/lib/validation";
 import { sendEmail, buildOrderConfirmationEmail } from "@/lib/email";
 import { formatCurrency } from "@/lib/utils";
@@ -183,7 +184,7 @@ export async function placeOrderAction(
   revalidatePath("/account");
 
   // Send order confirmation email (non-blocking — fire-and-forget)
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = getBaseUrl();
   const orderWithItems = await prisma.order.findUnique({
     where: { id: order.id },
     include: { items: true },

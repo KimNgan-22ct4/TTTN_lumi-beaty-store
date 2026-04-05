@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/env";
 
 /**
  * POST /api/payment/vnpay/create
@@ -69,7 +70,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 4. Build VNPay parameters
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = getBaseUrl();
   const vnpUrl = process.env.VNPAY_URL;
   const tmnCode = process.env.VNPAY_TMN_CODE;
   const hashSecret = process.env.VNPAY_HASH_SECRET;

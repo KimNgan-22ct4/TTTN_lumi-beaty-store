@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { clearSession, persistSession, readGuestToken } from "@/lib/auth";
 import { mergeGuestCollectionsToUser } from "@/lib/commerce";
+import { getBaseUrl } from "@/lib/env";
 import { registerSchema, forgotPasswordSchema, resetPasswordSchema } from "@/lib/validation";
 import { sendEmail, buildResetPasswordEmail, buildEmailVerificationEmail } from "@/lib/email";
 import { checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
@@ -189,7 +190,7 @@ export async function forgotPasswordAction(
     },
   });
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = getBaseUrl();
   const resetUrl = `${baseUrl}/reset-password?token=${token}`;
 
   const { html, text } = buildResetPasswordEmail(resetUrl);
@@ -280,7 +281,7 @@ async function sendVerificationEmail(userId: bigint, email: string, name: string
     data: { userId, token, expiresAt, createdAt: new Date() },
   });
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = getBaseUrl();
   const verifyUrl = `${baseUrl}/verify-email?token=${token}`;
   const emailHtml = buildEmailVerificationEmail(verifyUrl);
 

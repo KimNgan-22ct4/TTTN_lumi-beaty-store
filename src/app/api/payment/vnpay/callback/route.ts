@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getBaseUrl } from "@/lib/env";
 import { sendEmail, buildOrderConfirmationEmail } from "@/lib/email";
 import { formatCurrency } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ import { formatCurrency } from "@/lib/utils";
  *   Other = failure (see VNPay documentation)
  */
 export async function GET(req: NextRequest) {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = getBaseUrl();
 
   const vnp_TxnRef = req.nextUrl.searchParams.get("vnp_TxnRef");
   const vnp_ResponseCode = req.nextUrl.searchParams.get("vnp_ResponseCode");

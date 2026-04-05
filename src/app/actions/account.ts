@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
+import { getBaseUrl } from "@/lib/env";
 import { profileSchema, addressSchema } from "@/lib/validation";
 import { sendEmail, buildOrderCancelledEmail } from "@/lib/email";
 import { formatCurrency } from "@/lib/utils";
@@ -186,7 +187,7 @@ export async function cancelOrderAction(
         grandTotal: formatCurrency(cancelledOrder.grandTotal),
         address: addr ? [addr.addressLine1, addr.addressLine2, addr.city, addr.state].filter(Boolean).join(", ") : "",
         items: [],
-        accountUrl: `${process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"}/account/orders/${cancelledOrder.id}`,
+        accountUrl: `${getBaseUrl()}/account/orders/${cancelledOrder.id}`,
       }),
     }).catch((err) => console.error("[cancelOrderAction] Email error:", err));
   }

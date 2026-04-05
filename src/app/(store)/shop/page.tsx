@@ -5,7 +5,8 @@ import { ShopPlpRightColumn } from "@/components/shop-plp-right-column";
 import { ShopPlpSidebar } from "@/components/shop-plp-sidebar";
 import { getCatalogData, getShopPlpMetadata } from "@/lib/store";
 
-export const revalidate = 120; // Cache shop page for 2 minutes
+export const dynamic = "force-dynamic";
+
 
 export const metadata = { title: "Sản phẩm — Nike Performance Store" };
 

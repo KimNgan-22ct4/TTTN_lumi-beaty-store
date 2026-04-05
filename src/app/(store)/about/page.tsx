@@ -13,6 +13,7 @@ export const metadata = {
   title: "Giới thiệu — Nike Performance Store",
   description: "Tìm hiểu về Nike Performance Store — thời trang thể thao chất lượng cao.",
 };
+export const dynamic = "force-dynamic";
 import { ProductCard } from "@/components/product-card";
 import { getCurrentUser } from "@/lib/auth";
 import { getHeaderCounts, getHomeData, getPageData } from "@/lib/store";

@@ -8,6 +8,7 @@ import { getProductData, getProductReviews } from "@/lib/store";
 import { getCurrentUser } from "@/lib/auth";
 import { discountPercent, formatCurrency, formatOptionTitle, imageUrl } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getProductData(slug);

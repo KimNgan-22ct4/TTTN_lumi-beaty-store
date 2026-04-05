@@ -4,6 +4,8 @@ import { ProductCard } from "@/components/product-card";
 import { SearchBar } from "@/components/search-bar";
 import { getCatalogData } from "@/lib/store";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "Tìm kiếm — Nike Performance Store" };
 
 function firstStr(v: string | string[] | undefined) {

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPostData } from "@/lib/store";
 import { formatCompactDate } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPostData(slug);

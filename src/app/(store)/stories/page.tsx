@@ -13,6 +13,7 @@ export const metadata = {
   title: "Tin tức — Nike Performance Store",
   description: "Cập nhật tin tức, xu hướng thời trang và câu chuyện từ Nike Performance Store.",
 };
+export const dynamic = "force-dynamic";
 import { excerpt, formatCompactDate } from "@/lib/utils";
 
 function filterPosts(

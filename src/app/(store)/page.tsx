@@ -16,6 +16,8 @@ import { getHomeData, getTrendingProducts } from "@/lib/store";
 import { discountPercent, excerpt, formatCurrency, imageUrl } from "@/lib/utils";
 import { getStoryCardDisplay } from "@/lib/post-display";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Nike Performance Store — Thời trang thể thao chính hãng",
   description: "Khám phá bộ sưu tập thời trang thể thao Nike chính hãng. Giày, trang phục và phụ kiện Nike cho mọi phong cách.",
@@ -32,8 +34,6 @@ const FALLBACK_QUICK_CATS = [
 ] as const;
 
 const ICONS = [Shirt, Sparkles, ShoppingBag, Footprints] as const;
-
-export const revalidate = 60; // Revalidate homepage data every 60 seconds
 
 export default async function HomePage({
   searchParams,

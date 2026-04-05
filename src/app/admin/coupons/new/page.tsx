@@ -1,0 +1,16 @@
+import { AdminCouponForm } from "@/components/admin-coupon-form";
+
+export const metadata = { title: "Tạo mã giảm giá — Nike Admin" };
+
+export default function AdminCouponNewPage() {
+  return (
+    <div className="grid gap-6">
+      <section>
+        <span className="marketing-text">Marketing</span>
+        <h1 className="section-title">Tạo mã giảm giá mới</h1>
+      </section>
+
+      <AdminCouponForm mode="create" />
+    </div>
+  );
+}

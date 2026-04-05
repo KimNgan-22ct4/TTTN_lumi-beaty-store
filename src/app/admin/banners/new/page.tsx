@@ -1,0 +1,18 @@
+import { AdminBannerForm } from "@/components/admin-banner-form";
+
+export const metadata = { title: "Tạo banner — Nike Admin" };
+
+export default function AdminBannerNewPage() {
+  return (
+    <div className="grid gap-6">
+      <section>
+        <span className="marketing-text">Marketing</span>
+        <h1 className="section-title">Tạo banner mới</h1>
+      </section>
+
+      <div className="panel">
+        <AdminBannerForm mode="create" />
+      </div>
+    </div>
+  );
+}

@@ -10,6 +10,12 @@ RUN npm ci
 # ── Rebuild the source only when needed ─────────────────────────────────────
 FROM base AS builder
 WORKDIR /app
+ARG DATABASE_URL
+ARG AUTH_SECRET
+ARG NEXT_PUBLIC_BASE_URL
+ENV DATABASE_URL=$DATABASE_URL
+ENV AUTH_SECRET=$AUTH_SECRET
+ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "npx prisma generate && next build",
     "db:prepare:production": "node scripts/prepare-production-db.mjs",
-    "railway:release": "npm run db:prepare:production",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "railway:release": "npm run db:prepare:production && npm run db:seed",
     "start": "next start",
     "lint": "eslint"
   },
@@ -37,6 +38,7 @@
     "eslint-config-next": "16.2.2",
     "prisma": "^7.6.0",
     "tailwindcss": "^4",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

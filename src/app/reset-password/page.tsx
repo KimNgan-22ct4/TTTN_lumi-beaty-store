@@ -1,4 +1,4 @@
-import { ResetPasswordClient } from "@/components/reset-password-client";
+﻿import { ResetPasswordClient } from "@/components/auth/reset-password-client";
 
 export const metadata = {
   title: "Đặt lại mật khẩu — Lumi Beauty",

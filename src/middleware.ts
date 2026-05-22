@@ -25,6 +25,10 @@ async function getSession(request: NextRequest) {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Set x-pathname header on every request
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", pathname);
+
   // ── Admin routes: require admin role ─────────────────────────────────────
   if (pathname.startsWith("/admin")) {
     const session = await getSession(request);
@@ -36,7 +40,7 @@ export async function middleware(request: NextRequest) {
     if (session.role !== "admin") {
       return NextResponse.redirect(new URL("/", request.url));
     }
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   // ── Account routes: require any logged-in user ────────────────────────────
@@ -47,15 +51,14 @@ export async function middleware(request: NextRequest) {
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {
   matcher: [
-    "/admin/:path*",
-    "/account/:path*",
+    "/((?!_next/static|_next/image|favicon.ico|images/|uploads/).*)",
   ],
 };

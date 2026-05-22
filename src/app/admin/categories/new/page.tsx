@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { AdminCategoryForm } from "@/components/admin-category-form";
+﻿import { prisma } from "@/lib/prisma";
+import { AdminCategoryForm } from "@/components/admin/admin-category-form";
 
 type Category = { id: bigint; name: string; slug: string; description: string | null; parentId: bigint | null; sortOrder: number; isActive: boolean };
 

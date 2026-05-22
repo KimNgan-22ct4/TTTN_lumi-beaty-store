@@ -1,6 +1,6 @@
 ﻿import { prisma } from "@/lib/prisma";
 import { Clock, CheckCircle, XCircle } from "lucide-react";
-import { AdminReviewList } from "@/components/admin-review-list";
+import { AdminReviewList } from "@/components/admin/admin-review-list";
 
 async function getReviews() {
   return prisma.review.findMany({

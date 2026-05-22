@@ -1,5 +1,5 @@
 ﻿import { prisma } from "@/lib/prisma";
-import { AdminOrderTable } from "@/components/admin-order-table";
+import { AdminOrderTable } from "@/components/admin/admin-order-table";
 
 
 export const metadata = { title: "Đơn hàng — Admin | Lumi Beauty" };

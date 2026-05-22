@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Montserrat, Playfair_Display, Work_Sans } from "next/font/google";
 import Script from "next/script";
-import { ToastProvider } from "@/components/toast-provider";
+import { headers } from "next/headers";
+import { ToastProvider } from "@/components/ui/toast-provider";
+import { StoreShell } from "@/components/layout/store-shell";
 import "./globals.css";
 
 const workSans = Work_Sans({
@@ -119,11 +121,20 @@ const extensionAttributeSanitizer = `
 })();
 `;
 
-export default function RootLayout({
+const AUTH_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password", "/verify-email"];
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = (await headers()).get("x-pathname") ?? "/";
+
+  const isStoreRoute =
+    !pathname.startsWith("/admin") &&
+    !pathname.startsWith("/api") &&
+    !AUTH_ROUTES.some((p) => pathname === p || pathname.startsWith(p + "/"));
+
   return (
     <html
       lang="vi"
@@ -135,7 +146,9 @@ export default function RootLayout({
         <Script id="strip-extension-hydration-attrs" strategy="beforeInteractive">
           {extensionAttributeSanitizer}
         </Script>
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          {isStoreRoute ? <StoreShell>{children}</StoreShell> : children}
+        </ToastProvider>
       </body>
     </html>
   );

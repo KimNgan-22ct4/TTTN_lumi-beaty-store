@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { AdminShell } from "@/components/admin-shell";
+﻿import type { Metadata } from "next";
+import { AdminShell } from "@/components/admin/admin-shell";
 
 export const dynamic = "force-dynamic";
 

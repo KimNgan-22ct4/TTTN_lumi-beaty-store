@@ -1,4 +1,4 @@
-import { AdminBannerForm } from "@/components/admin-banner-form";
+﻿import { AdminBannerForm } from "@/components/admin/admin-banner-form";
 
 export const metadata = { title: "Tạo banner — Lumi Admin" };
 

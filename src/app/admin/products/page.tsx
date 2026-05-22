@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { AdminProductListClient } from "@/components/admin-product-list-client";
+import { AdminProductListClient } from "@/components/admin/admin-product-list-client";
 
 
 export const metadata = { title: "Sản phẩm — Admin | Lumi Beauty" };

@@ -1,7 +1,7 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { loginAction } from "@/app/actions/auth";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/layout/logo";
 
 export const metadata = {
   title: "Đăng nhập — Lumi Beauty",

@@ -1,8 +1,8 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { resendVerificationEmailAction } from "@/app/actions/auth";
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/layout/logo";
 
 export const metadata = {
   title: "Gửi lại email xác minh — Lumi Beauty",

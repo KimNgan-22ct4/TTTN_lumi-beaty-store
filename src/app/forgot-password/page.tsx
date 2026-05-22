@@ -1,4 +1,4 @@
-import { ForgotPasswordForm } from "@/components/forgot-password-client";
+﻿import { ForgotPasswordForm } from "@/components/auth/forgot-password-client";
 
 export const metadata = {
   title: "Quên mật khẩu — Lumi Beauty",

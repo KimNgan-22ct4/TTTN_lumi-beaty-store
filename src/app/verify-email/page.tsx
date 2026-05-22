@@ -1,6 +1,6 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { verifyEmailAction } from "@/app/actions/auth";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/layout/logo";
 
 export const metadata = {
   title: "Xác minh email — Lumi Beauty",

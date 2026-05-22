@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { AdminProductForm } from "@/components/admin-product-form";
+import { AdminProductForm } from "@/components/admin/admin-product-form";
 
 type Category = { id: bigint; name: string; parentId: bigint | null };
 

@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { AdminProductForm } from "@/components/admin-product-form";
+﻿import { prisma } from "@/lib/prisma";
+import { AdminProductForm } from "@/components/admin/admin-product-form";
 
 export const metadata = { title: "Tạo sản phẩm — Lumi Admin" };
 

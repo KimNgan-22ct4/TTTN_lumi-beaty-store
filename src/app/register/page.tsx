@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { Logo } from "@/components/logo";
-import { RegisterForm } from "@/components/register-form";
+﻿import Link from "next/link";
+import { Logo } from "@/components/layout/logo";
+import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata = {
   title: "Tạo tài khoản — Lumi Beauty",

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { AdminBannerForm, AdminBannerDeleteForm } from "@/components/admin-banner-form";
+import { AdminBannerForm, AdminBannerDeleteForm } from "@/components/admin/admin-banner-form";
 
 interface PageProps {
   params: Promise<{ id: string }>;

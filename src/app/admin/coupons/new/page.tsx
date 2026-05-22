@@ -1,4 +1,4 @@
-import { AdminCouponForm } from "@/components/admin-coupon-form";
+﻿import { AdminCouponForm } from "@/components/admin/admin-coupon-form";
 
 export const metadata = { title: "Tạo mã giảm giá — Lumi Admin" };
 

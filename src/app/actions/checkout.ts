@@ -82,31 +82,32 @@ export async function placeOrderAction(
 
   // â”€â”€ Atomic order-number generation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // Uses prisma.$transaction(async tx => {...}) so that all DB operations â€”
-  // including the raw SQL atomic counter increment â€” run in a single MySQL
-  // transaction with InnoDB row-level locking. This eliminates the race
+  // including the raw SQL atomic counter increment â€” run in a single PostgreSQL
+  // transaction with row-level locking. This eliminates the race
   // condition where two concurrent requests could get the same sequence number.
   const today = new Date();
   const datePrefix = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
   const counterKey = `seq_${datePrefix}`;
 
   const order = await prisma.$transaction(async (tx) => {
-    // Atomically increment the daily counter row. MySQL InnoDB locks the row for
+    // Atomically increment the daily counter row. PostgreSQL locks the row for
     // the duration of this transaction, so no two concurrent calls can get the
     // same value. If the row doesn't exist yet, INSERT creates it starting at 1.
     await tx.$executeRaw`
-      INSERT INTO \`settings\` (\`group\`, \`key\`, \`value\`, \`is_public\`)
-      VALUES (${"order_sequence"}, ${counterKey}, 1, 0)
-      ON DUPLICATE KEY UPDATE \`value\` = \`value\` + 1
+      INSERT INTO settings ("group", key, value, is_public)
+      VALUES (${"order_sequence"}, ${counterKey}, ${"1"}, false)
+      ON CONFLICT ("group", key)
+      DO UPDATE SET value = (CAST(settings.value AS BIGINT) + 1)::TEXT
     `;
 
-    // Read the current value inside the transaction â€” InnoDB isolation ensures
+    // Read the current value inside the transaction â€” PostgreSQL isolation ensures
     // we get our own incremented value, not one from a concurrent request.
     const counterRow = await tx.setting.findUnique({
       where: { groupName_key: { groupName: "order_sequence", key: counterKey } },
       select: { value: true },
     });
     const nextSeq = counterRow?.value ? parseInt(counterRow.value, 10) : 1;
-    const orderNumber = `NK${datePrefix}-${String(nextSeq).padStart(6, "0")}`;
+    const orderNumber = `LB${datePrefix}-${String(nextSeq).padStart(6, "0")}`;
 
     const newOrder = await tx.order.create({
       data: {

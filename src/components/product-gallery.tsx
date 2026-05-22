@@ -14,7 +14,7 @@ export function ProductGallery({ images }: { images: Image[] }) {
     return (
       <div className="prod-gallery">
         <div className="prod-gallery__main prod-gallery__main--empty">
-          <span>Nike</span>
+          <span>Lumi Beauty</span>
         </div>
       </div>
     );

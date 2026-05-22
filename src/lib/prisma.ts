@@ -1,4 +1,4 @@
-import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 import { getDatabaseUrl } from "@/lib/env";
 
@@ -7,7 +7,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createAdapter() {
-  return new PrismaMariaDb(getDatabaseUrl());
+  return new PrismaPg(getDatabaseUrl());
 }
 
 function getPrismaClient() {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 
 export const metadata = {
-  title: "Gửi lại email xác minh — Nike Performance Store",
+  title: "Gửi lại email xác minh — Lumi Beauty",
   robots: "noindex, nofollow",
 };
 

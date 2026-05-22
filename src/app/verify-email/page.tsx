@@ -3,7 +3,7 @@ import { verifyEmailAction } from "@/app/actions/auth";
 import { Logo } from "@/components/logo";
 
 export const metadata = {
-  title: "Xác minh email — Nike Performance Store",
+  title: "Xác minh email — Lumi Beauty",
   robots: "noindex, nofollow",
 };
 
@@ -62,7 +62,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
             {status === "success" ? (
               <div className="success-box" role="alert">
                 <p>{message}</p>
-                <p>Bạn có thể đăng nhập và sử dụng đầy đủ tính năng của Nike Store.</p>
+                <p>Bạn có thể đăng nhập và sử dụng đầy đủ tính năng của Lumi Beauty.</p>
                 <Link href="/login" className="link-back" style={{ marginTop: "12px", display: "inline-block" }}>
                   ← Đăng nhập ngay
                 </Link>

@@ -8,7 +8,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="grid gap-6">
       <section className="panel grid gap-3 p-6 md:p-8">
-        <span className="marketing-text">Nike Store Admin</span>
+        <span className="marketing-text">Lumi Beauty Admin</span>
         <h1 className="section-title">Dashboard</h1>
         <p className="section-copy max-w-2xl">
           Batch đầu của admin React ưu tiên overview, clarity và kiểm tra dữ liệu thật

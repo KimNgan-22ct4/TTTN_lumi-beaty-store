@@ -4,7 +4,7 @@ import { AdminCouponForm } from "@/components/admin-coupon-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return { title: `Sửa mã #${id} — Nike Admin` };
+  return { title: `Sửa mã #${id} — Lumi Admin` };
 }
 
 function toDateTimeLocal(d: Date | string | null | undefined): string {

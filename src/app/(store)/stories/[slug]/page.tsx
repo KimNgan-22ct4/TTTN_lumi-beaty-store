@@ -6,9 +6,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPostData(slug);
-  if (!data) return { title: "Tin tức — Nike Performance Store" };
+  if (!data) return { title: "Beauty Blog — Lumi Beauty" };
   return {
-    title: `${data.post.title} — Nike Performance Store`,
+    title: `${data.post.title} — Lumi Beauty`,
     description: data.post.excerpt ?? undefined,
   };
 }

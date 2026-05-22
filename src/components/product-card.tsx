@@ -62,7 +62,7 @@ function ProductCardDefault({ product }: { product: ProductCardProps["product"] 
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm uppercase tracking-[0.2em] text-zinc-400">
-            Nike Drop
+            Lumi Beauty
           </div>
         )}
       </Link>
@@ -70,7 +70,7 @@ function ProductCardDefault({ product }: { product: ProductCardProps["product"] 
       <div className="product-card__body">
         <div className="flex items-center justify-between gap-3">
           <span className="marketing-text">
-            {product.primaryCategory?.name ?? "Nike"}
+            {product.primaryCategory?.name ?? "Lumi Beauty"}
           </span>
           <span
             className={`badge ${
@@ -154,7 +154,7 @@ function ProductCardCatalog({ product }: { product: ProductCardProps["product"] 
               style={{ objectFit: "cover" }}
             />
           ) : (
-            <div className="product-card__media-placeholder">Nike</div>
+            <div className="product-card__media-placeholder">Lumi</div>
           )}
         </Link>
 

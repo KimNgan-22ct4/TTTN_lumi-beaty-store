@@ -4,21 +4,21 @@ import { ContactForm } from "@/components/contact-form";
 import { getPageData } from "@/lib/store";
 
 export const metadata = {
-  title: "Liên hệ — Nike Performance Store",
-  description: "Liên hệ với Nike Performance Store. Chúng tôi luôn sẵn sàng hỗ trợ bạn.",
+  title: "Liên hệ — Lumi Beauty",
+  description: "Liên hệ với Lumi Beauty. Chúng tôi luôn sẵn sàng tư vấn làm đẹp và hỗ trợ bạn.",
 };
 
 /** Bản đồ demo — thay query hoặc iframe khi có địa chỉ cửa hàng thật */
 const MAP_EMBED_SRC =
-  "https://www.google.com/maps?q=Nike+Vincom+Center+Ho+Chi+Minh&z=15&hl=vi&output=embed";
+  "https://www.google.com/maps?q=72+Le+Thanh+Ton+Ho+Chi+Minh&z=15&hl=vi&output=embed";
 
 const STORE = {
   address:
-    "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, P. Bến Nghé, Q.1, TP. Hồ Chí Minh",
-  phone: "(+84) 28 3822 0123",
+    "72 Lê Thánh Tôn, P. Bến Nghé, Q.1, TP. Hồ Chí Minh",
+  phone: "(+84) 1900 6868",
   /** Chuẩn tel: — chỉ số và dấu + */
-  phoneTel: "+842838220123",
-  email: "hotro@nikeperformance.vn",
+  phoneTel: "+8419006868",
+  email: "hello@lumibeauty.vn",
 };
 
 export default async function ContactPage() {
@@ -37,7 +37,7 @@ export default async function ContactPage() {
 
       <section className="contact-page__map-wrap" aria-label="Bản đồ">
         <iframe
-          title="Bản đồ cửa hàng Nike Performance Store"
+          title="Bản đồ cửa hàng Lumi Beauty"
           src={MAP_EMBED_SRC}
           className="contact-page__map"
           loading="lazy"

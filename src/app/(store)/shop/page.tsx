@@ -8,7 +8,7 @@ import { getCatalogData, getShopPlpMetadata } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 
-export const metadata = { title: "Sản phẩm — Nike Performance Store" };
+export const metadata = { title: "Sản phẩm — Lumi Beauty" };
 
 function splitComma(s: string | undefined) {
   if (!s) return [];

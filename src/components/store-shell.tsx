@@ -23,14 +23,14 @@ export async function StoreShell({
 
   const restNav = [
     { href: "/about", label: "Giới thiệu" },
-    { href: "/stories", label: "Tin tức" },
+    { href: "/stories", label: "Beauty Blog" },
     { href: "/contact", label: "Liên hệ" },
   ];
 
   return (
     <div className="store-page">
       <div className="promo-bar">
-        Miễn phí vận chuyển cho đơn hàng từ 500K • Hàng mới về mỗi tuần
+        Miễn phí vận chuyển cho đơn hàng từ 500K • Hàng mới về mỗi tuần ✨
       </div>
 
       <header className="store-header">
@@ -123,10 +123,9 @@ export async function StoreShell({
                 <div className="mb-4 hidden lg:block">
                   <Logo compact />
                 </div>
-                <h4 className="footer-heading">Bản tin mới nhất</h4>
+                <h4 className="footer-heading">Nhận ưu đãi độc quyền</h4>
                 <p className="footer-newsletter__lead">
-                  Đăng ký để nhận ưu đãi độc quyền, tin tức sản phẩm và lời khuyên training từ Nike
-                  Performance Store.
+                  Đăng ký để nhận ưu đãi, tin tức sản phẩm và lời khuyên làm đẹp từ Lumi Beauty.
                 </p>
                 <FooterNewsletter />
                 <SocialFollow />
@@ -135,20 +134,21 @@ export async function StoreShell({
               <div>
                 <h4 className="footer-heading">Danh mục</h4>
                 <div className="footer-links">
-                  <Link href="/about">Giới thiệu</Link>
-                  <Link href="/contact">Liên hệ</Link>
-                  <Link href="/shop">Sản phẩm</Link>
-                  <Link href="/stories">Tin tức</Link>
-                  <Link href="/account">Tài khoản</Link>
+                  <Link href="/shop?category=skincare">Skincare</Link>
+                  <Link href="/shop?category=makeup">Makeup</Link>
+                  <Link href="/shop?category=serum-essence">Serum & Essence</Link>
+                  <Link href="/shop?category=cleanser">Cleanser</Link>
+                  <Link href="/shop?category=sunscreen">Sunscreen</Link>
+                  <Link href="/shop?category=fragrance">Fragrance</Link>
                 </div>
               </div>
 
               <div>
-                <h4 className="footer-heading">Liên kết</h4>
+                <h4 className="footer-heading">Lumi Beauty</h4>
                 <div className="footer-links">
                   <Link href="/about">Câu chuyện thương hiệu</Link>
                   <Link href="/shop">Ưu đãi &amp; membership</Link>
-                  <Link href="/stories">Blog</Link>
+                  <Link href="/stories">Beauty Blog</Link>
                   <Link href="/search">Tìm kiếm</Link>
                   <Link href="/wishlist">Wishlist</Link>
                 </div>
@@ -160,16 +160,15 @@ export async function StoreShell({
                   <Link href="/contact">Câu hỏi thường gặp</Link>
                   <Link href="/contact">Vận chuyển</Link>
                   <Link href="/contact">Đổi trả</Link>
-                  <Link href="/contact">Hướng dẫn chọn size</Link>
-                  <Link href="/contact">Bảo quản sản phẩm</Link>
+                  <Link href="/contact">Hướng dẫn chọn sản phẩm</Link>
+                  <Link href="/contact">Tư vấn làm đẹp</Link>
                 </div>
               </div>
             </div>
 
             <div className="footer-bottom">
               <p className="footer-copyright">
-                © {copyrightYear} Nike Performance Store. Thiết kế theo
-                phong cách Nike.
+                © {copyrightYear} Lumi Beauty. Tỏa sáng mỗi ngày.
               </p>
               <div className="footer-links footer-links--inline">
                 <Link href="/contact">Chính sách bảo mật</Link>

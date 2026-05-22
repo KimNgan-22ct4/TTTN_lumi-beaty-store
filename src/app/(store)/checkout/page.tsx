@@ -6,7 +6,7 @@ import { getCartData } from "@/lib/store";
 import { CheckoutForm } from "@/components/checkout-form";
 import { Logo } from "@/components/logo";
 
-export const metadata = { title: "Thanh toán — Nike Performance Store" };
+export const metadata = { title: "Thanh toán — Lumi Beauty" };
 
 export default async function CheckoutPage({
   searchParams,
@@ -30,7 +30,7 @@ export default async function CheckoutPage({
     <div className="checkout-page">
       <header className="checkout-page__header">
         <div className="checkout-page__header-inner">
-          <Link href="/" className="checkout-page__logo" aria-label="Nike Performance Store">
+          <Link href="/" className="checkout-page__logo" aria-label="Lumi Beauty">
             <Logo href={null} />
           </Link>
           <nav className="checkout-page__crumb" aria-label="Breadcrumb">

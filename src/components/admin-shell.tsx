@@ -30,7 +30,7 @@ export async function AdminShell({
         <aside className="admin-sidebar">
           <div className="admin-sidebar-inner">
             <div className="admin-logo">
-              <Link href="/" className="admin-logo-link admin-logo-link--nike">
+              <Link href="/" className="admin-logo-link admin-logo-link--beauty">
                 <Logo compact href={null} />
                 <span className="admin-logo-sub">Admin</span>
               </Link>

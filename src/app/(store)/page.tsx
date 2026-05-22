@@ -3,11 +3,11 @@ import Image from "next/image";
 import {
   ArrowRight,
   Eye,
-  Footprints,
+  FlaskConical,
   Package,
-  Shirt,
-  ShoppingBag,
   Sparkles,
+  SprayCan,
+  Star,
   Truck,
 } from "lucide-react";
 import { ProductAddToWishlist } from "@/components/product-quick-action";
@@ -19,21 +19,21 @@ import { getStoryCardDisplay } from "@/lib/post-display";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Nike Performance Store — Thời trang thể thao chính hãng",
-  description: "Khám phá bộ sưu tập thời trang thể thao Nike chính hãng. Giày, trang phục và phụ kiện Nike cho mọi phong cách.",
+  title: "Lumi Beauty — Mỹ phẩm cao cấp cho phụ nữ",
+  description: "Khám phá bộ sưu tập mỹ phẩm cao cấp: Skincare, Makeup, Serum, Cleanser, Nước hoa. Tỏa sáng mỗi ngày cùng Lumi Beauty.",
 };
 
 const HERO_FALLBACK =
-  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1920&q=82";
+  "https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?auto=format&fit=crop&w=1920&q=82";
 
 const FALLBACK_QUICK_CATS = [
-  { href: "/shop", label: "Trang phục", Icon: Shirt },
-  { href: "/shop", label: "Phụ kiện", Icon: Sparkles },
-  { href: "/shop", label: "Túi xách", Icon: ShoppingBag },
-  { href: "/shop", label: "Giày dép", Icon: Footprints },
+  { href: "/shop?category=skincare", label: "Skincare", Icon: Star },
+  { href: "/shop?category=serum-essence", label: "Serum", Icon: FlaskConical },
+  { href: "/shop?category=makeup", label: "Makeup", Icon: Sparkles },
+  { href: "/shop?category=fragrance", label: "Nước hoa", Icon: SprayCan },
 ] as const;
 
-const ICONS = [Shirt, Sparkles, ShoppingBag, Footprints] as const;
+const ICONS = [Star, FlaskConical, Sparkles, SprayCan] as const;
 
 export default async function HomePage({
   searchParams,
@@ -54,10 +54,10 @@ export default async function HomePage({
   const hero = data.heroProducts[0];
   const heroImage =
     heroBanner?.image || imageUrl(hero?.images[0]?.path) || HERO_FALLBACK;
-  const heroTitle = heroBanner?.title || hero?.name || "Nike Store";
-  const heroSubtitle = heroBanner?.subtitle || "fashion collection";
+  const heroTitle = heroBanner?.title || hero?.name || "Lumi Beauty";
+  const heroSubtitle = heroBanner?.subtitle || "Tỏa sáng mỗi ngày";
   const heroLink = heroBanner?.link ?? (hero ? `/product/${hero.slug}` : "/shop");
-  const heroCta = heroBanner?.ctaText || "Shop Now";
+  const heroCta = heroBanner?.ctaText || "Khám Phá Ngay";
 
   const flashCandidates = data.featuredProducts.filter(
     (p) =>
@@ -143,7 +143,7 @@ export default async function HomePage({
             <Image
               src={
                 imageUrl(bentoLeft?.images[0]?.path) ??
-                "https://images.unsplash.com/photo-1469334031218-cc3820d34c1d?auto=format&fit=crop&w=800&q=80"
+                "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=80"
               }
               alt=""
               fill
@@ -151,7 +151,7 @@ export default async function HomePage({
               className="home-bento__img"
               style={{ objectFit: "cover" }}
             />
-            <span className="home-bento__btn">Shop Now</span>
+            <span className="home-bento__btn">Xem ngay</span>
           </Link>
           <div className="home-bento__right">
             <Link
@@ -161,7 +161,7 @@ export default async function HomePage({
               <Image
                 src={
                   imageUrl(bentoTop?.images[0]?.path) ??
-                  "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=80"
+                  "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
                 }
                 alt=""
                 fill
@@ -169,7 +169,7 @@ export default async function HomePage({
                 className="home-bento__img"
                 style={{ objectFit: "cover" }}
               />
-              <span className="home-bento__btn">Shop Now</span>
+              <span className="home-bento__btn">Xem ngay</span>
             </Link>
             <div className="home-bento__pair">
               {bentoSmall.map((p) => (
@@ -181,7 +181,7 @@ export default async function HomePage({
                   <Image
                     src={
                       imageUrl(p.images[0]?.path) ??
-                      "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80"
+                      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80"
                     }
                     alt={p.name}
                     fill
@@ -189,7 +189,7 @@ export default async function HomePage({
                     className="home-bento__img"
                     style={{ objectFit: "cover" }}
                   />
-                  <span className="home-bento__btn">Shop Now</span>
+                  <span className="home-bento__btn">Xem ngay</span>
                 </Link>
               ))}
             </div>
@@ -279,7 +279,7 @@ export default async function HomePage({
       <section className="home-section">
         <div className="container-shell">
           <h2 className="home-display home-section-title home-section-title--center">
-            Thời Trang Hè Trend
+            Xu Hướng Làm Đẹp
           </h2>
           <div className="home-tabs" role="tablist">
             {tabItems.map((tab) => {
@@ -328,8 +328,8 @@ export default async function HomePage({
           <div className="home-service">
             <Sparkles className="home-service__icon" size={28} strokeWidth={1.25} />
             <div>
-              <p className="home-service__title">Hỗ trợ 24/7</p>
-              <p className="home-service__desc">Luôn sẵn sàng tư vấn</p>
+              <p className="home-service__title">Tư vấn làm đẹp 24/7</p>
+              <p className="home-service__desc">Chuyên gia luôn sẵn sàng</p>
             </div>
           </div>
         </div>
@@ -344,7 +344,7 @@ export default async function HomePage({
                 <Image
                   src={
                     imageUrl(data.newestProducts[0]?.images[0]?.path) ??
-                    "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80"
+                    "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80"
                   }
                   alt=""
                   fill
@@ -355,7 +355,7 @@ export default async function HomePage({
                 <Image
                   src={
                     imageUrl(data.newestProducts[1]?.images[0]?.path) ??
-                    "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"
+                    "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=80"
                   }
                   alt=""
                   fill
@@ -366,11 +366,11 @@ export default async function HomePage({
               </div>
             </div>
             <div className="home-promo__copy">
-              <p className="home-kicker">BST Mùa Hè</p>
+              <p className="home-kicker">BST Skincare 2025</p>
               <h2 className="home-display home-promo__title">
-                ĐẬM CHẤT
+                TỎA SÁNG
                 <br />
-                RIÊNG CỦA BẠN
+                MỖI NGÀY
               </h2>
               <Link href="/shop" className="home-text-link">
                 Xem ngay
@@ -386,12 +386,12 @@ export default async function HomePage({
         <div className="container-shell">
           <div className="home-row-head">
             <div>
-              <h2 className="home-display home-section-title">Váy quyến rũ</h2>
+              <h2 className="home-display home-section-title">Skincare yêu thích</h2>
               <p className="home-row-desc">
-                Những mẫu váy được chọn lọc từ bộ sưu tập hiện có trên cửa hàng.
+                Những sản phẩm chăm sóc da được yêu thích nhất từ bộ sưu tập của chúng tôi.
               </p>
             </div>
-            <Link href="/shop" className="home-link-all">
+            <Link href="/shop?category=skincare" className="home-link-all">
               Xem tất cả
               <ArrowRight size={16} />
             </Link>
@@ -410,8 +410,8 @@ export default async function HomePage({
         <div className="container-shell">
           <div className="home-row-head">
             <div>
-              <h2 className="home-display home-section-title">Thời trang nữ</h2>
-              <p className="home-row-desc">Phong cách tối giản, hiện đại cho mọi dịp.</p>
+              <h2 className="home-display home-section-title">Mới về tuần này</h2>
+              <p className="home-row-desc">Sản phẩm mới nhất vừa cập bến, đừng bỏ lỡ.</p>
             </div>
             <Link href="/shop" className="home-link-all">
               Xem tất cả
@@ -437,15 +437,15 @@ export default async function HomePage({
           <div className="home-testimonials">
             <figure className="home-quote">
               <div className="home-quote__author">
-                <div className="home-quote__avatar">PT</div>
+                <div className="home-quote__avatar">NT</div>
                 <div className="home-quote__info">
-                  <span className="home-quote__name">Phạm Thanh</span>
+                  <span className="home-quote__name">Nguyễn Thảo</span>
                   <span className="home-quote__location">TP. Hồ Chí Minh</span>
                 </div>
                 <div className="home-stars" aria-hidden>★★★★★</div>
               </div>
               <blockquote>
-                Sản phẩm đúng mô tả, giao hàng nhanh. Tôi rất hài lòng với chất liệu và form dáng.
+                Sản phẩm chính hãng, đóng gói cẩn thận. Da mình thay đổi rõ rệt sau 4 tuần dùng serum SK-II. Sẽ mua lại!
               </blockquote>
               <figcaption>
                 <span className="home-quote__verified">
@@ -462,15 +462,15 @@ export default async function HomePage({
 
             <figure className="home-quote">
               <div className="home-quote__author">
-                <div className="home-quote__avatar">NL</div>
+                <div className="home-quote__avatar">LM</div>
                 <div className="home-quote__info">
-                  <span className="home-quote__name">Nguyễn Linh</span>
+                  <span className="home-quote__name">Lê Minh Anh</span>
                   <span className="home-quote__location">Hà Nội</span>
                 </div>
                 <div className="home-stars" aria-hidden>★★★★★</div>
               </div>
               <blockquote>
-                Đội ngũ tư vấn nhiệt tình, đổi size trong ngày. Sẽ quay lại mua thêm.
+                Đội ngũ tư vấn nhiệt tình, chọn đúng tone foundation cho mình. Chất lượng xứng đáng với giá tiền.
               </blockquote>
               <figcaption>
                 <span className="home-quote__verified">
@@ -493,7 +493,7 @@ export default async function HomePage({
       <section className="home-section home-section--news">
         <div className="container-shell">
           <h2 className="home-display home-section-title home-section-title--center">
-            Tin tức thời trang
+            Beauty Blog
           </h2>
           <div className="home-news-grid">
             {data.posts.slice(0, 2).map((post) => {
@@ -533,7 +533,7 @@ export default async function HomePage({
           <h2 className="home-display home-section-title home-section-title--center">
             Instagram
           </h2>
-          <p className="home-insta__hint">Theo dõi @trendluxe để cập nhật mùa mới</p>
+          <p className="home-insta__hint">Theo dõi @lumibeauty.vn để cập nhật xu hướng làm đẹp</p>
           <div className="home-insta__grid">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="home-insta__cell" />

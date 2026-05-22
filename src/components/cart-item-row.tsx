@@ -57,7 +57,7 @@ export function CartItemRow({ item }: { item: CartItemData }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={img} alt={item.productName} />
           ) : (
-            <div className="cart-item__img-placeholder">Nike</div>
+            <div className="cart-item__img-placeholder">Lumi</div>
           )}
         </Link>
         <div className="cart-item__meta">

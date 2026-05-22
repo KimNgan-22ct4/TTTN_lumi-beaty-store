@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     where: { id: BigInt(id) },
     select: { name: true },
   });
-  return { title: product ? `Sửa: ${product.name} — Nike Admin` : "Sửa sản phẩm — Nike Admin" };
+  return { title: product ? `Sửa: ${product.name} — Lumi Admin` : "Sửa sản phẩm — Lumi Admin" };
 }
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {

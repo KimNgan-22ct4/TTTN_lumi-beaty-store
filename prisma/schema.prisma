@@ -3,18 +3,18 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 model User {
-  id                 BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  id                 BigInt      @id @default(autoincrement()) 
   name               String
   email              String      @unique
   phone              String?     @db.VarChar(30)
   role               String      @default("customer") @db.VarChar(30)
   isActive           Boolean     @default(true) @map("is_active")
   legacySource       String?     @map("legacy_source")
-  legacyId           BigInt?     @unique(map: "users_legacy_source_legacy_id_unique") @map("legacy_id") @db.UnsignedBigInt
+  legacyId           BigInt?     @unique(map: "users_legacy_source_legacy_id_unique") @map("legacy_id") 
   emailVerifiedAt    DateTime?   @map("email_verified_at")
   password           String
   legacyPasswordHash String?     @map("legacy_password_hash") @db.Text
@@ -36,15 +36,15 @@ model User {
 }
 
 model Category {
-  id           BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
-  parentId     BigInt?           @map("parent_id") @db.UnsignedBigInt
+  id           BigInt            @id @default(autoincrement()) 
+  parentId     BigInt?           @map("parent_id") 
   name         String
   slug         String            @unique
   description  String?           @db.Text
   isActive     Boolean           @default(true) @map("is_active")
-  sortOrder    Int               @default(0) @map("sort_order") @db.UnsignedInt
+  sortOrder    Int               @default(0) @map("sort_order") 
   legacySource String?           @map("legacy_source")
-  legacyId     BigInt?           @map("legacy_id") @db.UnsignedBigInt
+  legacyId     BigInt?           @map("legacy_id") 
   createdAt    DateTime?         @map("created_at")
   updatedAt    DateTime?         @map("updated_at")
   parent       Category?         @relation("CategoryTree", fields: [parentId], references: [id])
@@ -58,12 +58,12 @@ model Category {
 }
 
 model Tag {
-  id           BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  id           BigInt       @id @default(autoincrement()) 
   name         String
   slug         String       @unique
   description  String?      @db.Text
   legacySource String?      @map("legacy_source")
-  legacyId     BigInt?      @map("legacy_id") @db.UnsignedBigInt
+  legacyId     BigInt?      @map("legacy_id") 
   createdAt    DateTime?    @map("created_at")
   updatedAt    DateTime?    @map("updated_at")
   products     ProductTag[]
@@ -73,20 +73,20 @@ model Tag {
 }
 
 model Product {
-  id                  BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
-  primaryCategoryId   BigInt?           @map("primary_category_id") @db.UnsignedBigInt
+  id                  BigInt            @id @default(autoincrement()) 
+  primaryCategoryId   BigInt?           @map("primary_category_id") 
   type                String            @default("variable") @db.VarChar(30)
   status              String            @default("draft") @db.VarChar(30)
   name                String
   slug                String            @unique
   sku                 String?
   excerpt             String?           @db.Text
-  description         String?           @db.LongText
+  description         String?           @db.Text
   currency            String            @default("VND") @db.VarChar(3)
-  priceMin            BigInt?           @map("price_min") @db.UnsignedBigInt
-  priceMax            BigInt?           @map("price_max") @db.UnsignedBigInt
-  compareAtPriceMin   BigInt?           @map("compare_at_price_min") @db.UnsignedBigInt
-  compareAtPriceMax   BigInt?           @map("compare_at_price_max") @db.UnsignedBigInt
+  priceMin            BigInt?           @map("price_min") 
+  priceMax            BigInt?           @map("price_max") 
+  compareAtPriceMin   BigInt?           @map("compare_at_price_min") 
+  compareAtPriceMax   BigInt?           @map("compare_at_price_max") 
   stockStatus         String            @default("instock") @map("stock_status") @db.VarChar(30)
   trackInventory      Boolean           @default(false) @map("track_inventory")
   isFeatured          Boolean           @default(false) @map("is_featured")
@@ -94,7 +94,7 @@ model Product {
   metaTitle           String?           @map("meta_title")
   metaDescription     String?           @map("meta_description") @db.Text
   legacySource        String?           @map("legacy_source")
-  legacyId            BigInt?           @map("legacy_id") @db.UnsignedBigInt
+  legacyId            BigInt?           @map("legacy_id") 
   publishedAt         DateTime?         @map("published_at")
   meta                Json?
   createdAt           DateTime?         @map("created_at")
@@ -119,18 +119,18 @@ model Product {
 }
 
 model ProductImage {
-  id               BigInt     @id @default(autoincrement()) @db.UnsignedBigInt
-  productId        BigInt     @map("product_id") @db.UnsignedBigInt
-  productVariantId BigInt?    @map("product_variant_id") @db.UnsignedBigInt
+  id               BigInt     @id @default(autoincrement()) 
+  productId        BigInt     @map("product_id") 
+  productVariantId BigInt?    @map("product_variant_id") 
   disk             String     @default("public")
   path             String
   alt              String?
   isPrimary        Boolean    @default(false) @map("is_primary")
-  sortOrder        Int        @default(0) @map("sort_order") @db.UnsignedInt
-  width            Int?       @db.UnsignedInt
-  height           Int?       @db.UnsignedInt
+  sortOrder        Int        @default(0) @map("sort_order") 
+  width            Int?       
+  height           Int?       
   legacySource     String?    @map("legacy_source")
-  legacyId         BigInt?    @map("legacy_id") @db.UnsignedBigInt
+  legacyId         BigInt?    @map("legacy_id") 
   createdAt        DateTime?  @map("created_at")
   updatedAt        DateTime?  @map("updated_at")
   product          Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -143,18 +143,18 @@ model ProductImage {
 }
 
 model ProductVariant {
-  id             BigInt        @id @default(autoincrement()) @db.UnsignedBigInt
-  productId      BigInt        @map("product_id") @db.UnsignedBigInt
+  id             BigInt        @id @default(autoincrement()) 
+  productId      BigInt        @map("product_id") 
   title          String?
   sku            String?
   optionValues   Json?         @map("option_values")
-  price          BigInt        @db.UnsignedBigInt
-  compareAtPrice BigInt?       @map("compare_at_price") @db.UnsignedBigInt
+  price          BigInt        
+  compareAtPrice BigInt?       @map("compare_at_price") 
   stockQuantity  Int?          @map("stock_quantity")
   stockStatus    String        @default("instock") @map("stock_status") @db.VarChar(30)
   isDefault      Boolean       @default(false) @map("is_default")
   isActive       Boolean       @default(true) @map("is_active")
-  legacyId       BigInt?       @map("legacy_id") @db.UnsignedBigInt
+  legacyId       BigInt?       @map("legacy_id") 
   createdAt      DateTime?     @map("created_at")
   updatedAt      DateTime?     @map("updated_at")
   product        Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -171,18 +171,18 @@ model ProductVariant {
 }
 
 model Page {
-  id              BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  id              BigInt    @id @default(autoincrement()) 
   title           String
   slug            String    @unique
   status          String    @default("draft") @db.VarChar(30)
   template        String?
   excerpt         String?   @db.Text
-  body            String?   @db.LongText
+  body            String?   @db.Text
   metaTitle       String?   @map("meta_title")
   metaDescription String?   @map("meta_description") @db.Text
   publishedAt     DateTime? @map("published_at")
   legacySource    String?   @map("legacy_source")
-  legacyId        BigInt?   @map("legacy_id") @db.UnsignedBigInt
+  legacyId        BigInt?   @map("legacy_id") 
   meta            Json?
   createdAt       DateTime? @map("created_at")
   updatedAt       DateTime? @map("updated_at")
@@ -194,18 +194,18 @@ model Page {
 }
 
 model Post {
-  id              BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  authorId        BigInt?   @map("author_id") @db.UnsignedBigInt
+  id              BigInt    @id @default(autoincrement()) 
+  authorId        BigInt?   @map("author_id") 
   title           String
   slug            String    @unique
   status          String    @default("draft") @db.VarChar(30)
   excerpt         String?   @db.Text
-  body            String?   @db.LongText
+  body            String?   @db.Text
   metaTitle       String?   @map("meta_title")
   metaDescription String?   @map("meta_description") @db.Text
   publishedAt     DateTime? @map("published_at")
   legacySource    String?   @map("legacy_source")
-  legacyId        BigInt?   @map("legacy_id") @db.UnsignedBigInt
+  legacyId        BigInt?   @map("legacy_id") 
   meta            Json?
   createdAt       DateTime? @map("created_at")
   updatedAt       DateTime? @map("updated_at")
@@ -218,17 +218,17 @@ model Post {
 }
 
 model Cart {
-  id            BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
-  userId        BigInt?     @map("user_id") @db.UnsignedBigInt
+  id            BigInt      @id @default(autoincrement()) 
+  userId        BigInt?     @map("user_id") 
   guestToken    String?     @map("guest_token") @db.VarChar(120)
   status        String      @default("active") @db.VarChar(30)
   currency      String      @default("VND") @db.VarChar(3)
   couponCode    String?     @map("coupon_code")
-  discountTotal BigInt      @default(0) @map("discount_total") @db.UnsignedBigInt
-  subTotal      BigInt      @default(0) @map("sub_total") @db.UnsignedBigInt
-  taxTotal      BigInt      @default(0) @map("tax_total") @db.UnsignedBigInt
-  shippingTotal BigInt      @default(0) @map("shipping_total") @db.UnsignedBigInt
-  grandTotal    BigInt      @default(0) @map("grand_total") @db.UnsignedBigInt
+  discountTotal BigInt      @default(0) @map("discount_total") 
+  subTotal      BigInt      @default(0) @map("sub_total") 
+  taxTotal      BigInt      @default(0) @map("tax_total") 
+  shippingTotal BigInt      @default(0) @map("shipping_total") 
+  grandTotal    BigInt      @default(0) @map("grand_total") 
   expiresAt     DateTime?   @map("expires_at")
   convertedAt   DateTime?   @map("converted_at")
   createdAt     DateTime?   @map("created_at")
@@ -243,16 +243,16 @@ model Cart {
 }
 
 model CartItem {
-  id               BigInt          @id @default(autoincrement()) @db.UnsignedBigInt
-  cartId           BigInt          @map("cart_id") @db.UnsignedBigInt
-  productId        BigInt          @map("product_id") @db.UnsignedBigInt
-  productVariantId BigInt?         @map("product_variant_id") @db.UnsignedBigInt
+  id               BigInt          @id @default(autoincrement()) 
+  cartId           BigInt          @map("cart_id") 
+  productId        BigInt          @map("product_id") 
+  productVariantId BigInt?         @map("product_variant_id") 
   productName      String          @map("product_name")
   variantName      String?         @map("variant_name")
   sku              String?
-  quantity         Int             @default(1) @db.UnsignedInt
-  unitPrice        BigInt          @default(0) @map("unit_price") @db.UnsignedBigInt
-  lineTotal        BigInt          @default(0) @map("line_total") @db.UnsignedBigInt
+  quantity         Int             @default(1) 
+  unitPrice        BigInt          @default(0) @map("unit_price") 
+  lineTotal        BigInt          @default(0) @map("line_total") 
   meta             Json?
   createdAt        DateTime?       @map("created_at")
   updatedAt        DateTime?       @map("updated_at")
@@ -265,8 +265,8 @@ model CartItem {
 }
 
 model Wishlist {
-  id         BigInt         @id @default(autoincrement()) @db.UnsignedBigInt
-  userId     BigInt?        @unique @map("user_id") @db.UnsignedBigInt
+  id         BigInt         @id @default(autoincrement()) 
+  userId     BigInt?        @unique @map("user_id") 
   guestToken String?        @unique @map("guest_token") @db.VarChar(120)
   currency   String         @default("VND") @db.VarChar(3)
   mergedAt   DateTime?      @map("merged_at")
@@ -279,12 +279,12 @@ model Wishlist {
 }
 
 model WishlistItem {
-  id               BigInt          @id @default(autoincrement()) @db.UnsignedBigInt
-  wishlistId       BigInt          @map("wishlist_id") @db.UnsignedBigInt
-  productId        BigInt          @map("product_id") @db.UnsignedBigInt
-  productVariantId BigInt?         @map("product_variant_id") @db.UnsignedBigInt
-  quantity         Int             @default(1) @db.UnsignedInt
-  addedPrice       BigInt?         @map("added_price") @db.UnsignedBigInt
+  id               BigInt          @id @default(autoincrement()) 
+  wishlistId       BigInt          @map("wishlist_id") 
+  productId        BigInt          @map("product_id") 
+  productVariantId BigInt?         @map("product_variant_id") 
+  quantity         Int             @default(1) 
+  addedPrice       BigInt?         @map("added_price") 
   createdAt        DateTime?       @map("created_at")
   updatedAt        DateTime?       @map("updated_at")
   wishlist         Wishlist        @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
@@ -296,20 +296,20 @@ model WishlistItem {
 }
 
 model Order {
-  id                  BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
-  userId              BigInt?      @map("user_id") @db.UnsignedBigInt
+  id                  BigInt       @id @default(autoincrement()) 
+  userId              BigInt?      @map("user_id") 
   orderNumber         String       @unique @map("order_number")
   publicToken         String?      @unique @map("public_token") @db.VarChar(120)
   status              String       @default("pending") @db.VarChar(30)
   paymentStatus       String       @default("pending") @map("payment_status") @db.VarChar(30)
   fulfillmentStatus   String       @default("unfulfilled") @map("fulfillment_status") @db.VarChar(30)
   currency            String       @default("VND") @db.VarChar(3)
-  itemCount           Int          @default(0) @map("item_count") @db.UnsignedInt
-  subTotal            BigInt       @default(0) @map("sub_total") @db.UnsignedBigInt
-  discountTotal       BigInt       @default(0) @map("discount_total") @db.UnsignedBigInt
-  taxTotal            BigInt       @default(0) @map("tax_total") @db.UnsignedBigInt
-  shippingTotal       BigInt       @default(0) @map("shipping_total") @db.UnsignedBigInt
-  grandTotal          BigInt       @default(0) @map("grand_total") @db.UnsignedBigInt
+  itemCount           Int          @default(0) @map("item_count") 
+  subTotal            BigInt       @default(0) @map("sub_total") 
+  discountTotal       BigInt       @default(0) @map("discount_total") 
+  taxTotal            BigInt       @default(0) @map("tax_total") 
+  shippingTotal       BigInt       @default(0) @map("shipping_total") 
+  grandTotal          BigInt       @default(0) @map("grand_total") 
   couponCode          String?      @map("coupon_code")
   customerEmail       String?      @map("customer_email")
   customerPhone       String?      @map("customer_phone") @db.VarChar(30)
@@ -323,7 +323,7 @@ model Order {
   placedAt            DateTime?    @map("placed_at")
   paidAt              DateTime?    @map("paid_at")
   legacySource        String?      @map("legacy_source")
-  legacyId            BigInt?      @map("legacy_id") @db.UnsignedBigInt
+  legacyId            BigInt?      @map("legacy_id") 
   meta                Json?
   createdAt           DateTime?    @map("created_at")
   updatedAt           DateTime?    @map("updated_at")
@@ -340,16 +340,16 @@ model Order {
 }
 
 model OrderItem {
-  id               BigInt          @id @default(autoincrement()) @db.UnsignedBigInt
-  orderId          BigInt          @map("order_id") @db.UnsignedBigInt
-  productId        BigInt?         @map("product_id") @db.UnsignedBigInt
-  productVariantId BigInt?         @map("product_variant_id") @db.UnsignedBigInt
+  id               BigInt          @id @default(autoincrement()) 
+  orderId          BigInt          @map("order_id") 
+  productId        BigInt?         @map("product_id") 
+  productVariantId BigInt?         @map("product_variant_id") 
   productName      String          @map("product_name")
   variantName      String?         @map("variant_name")
   sku              String?
-  quantity         Int             @default(1) @db.UnsignedInt
-  unitPrice        BigInt          @default(0) @map("unit_price") @db.UnsignedBigInt
-  lineTotal        BigInt          @default(0) @map("line_total") @db.UnsignedBigInt
+  quantity         Int             @default(1) 
+  unitPrice        BigInt          @default(0) @map("unit_price") 
+  lineTotal        BigInt          @default(0) @map("line_total") 
   meta             Json?
   createdAt        DateTime?       @map("created_at")
   updatedAt        DateTime?       @map("updated_at")
@@ -361,8 +361,8 @@ model OrderItem {
 }
 
 model Address {
-  id           BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  userId       BigInt?   @map("user_id") @db.UnsignedBigInt
+  id           BigInt    @id @default(autoincrement()) 
+  userId       BigInt?   @map("user_id") 
   label        String?
   type         String    @default("shipping") @db.VarChar(30)
   firstName    String    @map("first_name")
@@ -386,16 +386,16 @@ model Address {
 }
 
 model Coupon {
-  id                BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  id                BigInt    @id @default(autoincrement()) 
   code              String    @unique
   name              String?
   description       String?   @db.Text
   type              String    @default("fixed") @db.VarChar(30)
-  value             BigInt    @default(0) @db.UnsignedBigInt
-  minSubtotal       BigInt?   @map("min_subtotal") @db.UnsignedBigInt
-  maxDiscount       BigInt?   @map("max_discount") @db.UnsignedBigInt
-  usageLimit        Int?      @map("usage_limit") @db.UnsignedInt
-  usageLimitPerUser Int?      @map("usage_limit_per_user") @db.UnsignedInt
+  value             BigInt    @default(0) 
+  minSubtotal       BigInt?   @map("min_subtotal") 
+  maxDiscount       BigInt?   @map("max_discount") 
+  usageLimit        Int?      @map("usage_limit") 
+  usageLimitPerUser Int?      @map("usage_limit_per_user") 
   isActive          Boolean   @default(true) @map("is_active")
   startsAt          DateTime? @map("starts_at")
   endsAt            DateTime? @map("ends_at")
@@ -408,7 +408,7 @@ model Coupon {
 }
 
 model Setting {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
   groupName String    @map("group")
   key       String
   type      String    @default("string") @db.VarChar(30)
@@ -424,9 +424,9 @@ model Setting {
 }
 
 model CategoryProduct {
-  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  categoryId BigInt    @map("category_id") @db.UnsignedBigInt
-  productId  BigInt    @map("product_id") @db.UnsignedBigInt
+  id         BigInt    @id @default(autoincrement()) 
+  categoryId BigInt    @map("category_id") 
+  productId  BigInt    @map("product_id") 
   createdAt  DateTime? @map("created_at")
   updatedAt  DateTime? @map("updated_at")
   category   Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
@@ -437,9 +437,9 @@ model CategoryProduct {
 }
 
 model ProductTag {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  productId BigInt    @map("product_id") @db.UnsignedBigInt
-  tagId     BigInt    @map("tag_id") @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
+  productId BigInt    @map("product_id") 
+  tagId     BigInt    @map("tag_id") 
   createdAt DateTime? @map("created_at")
   updatedAt DateTime? @map("updated_at")
   product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -450,8 +450,8 @@ model ProductTag {
 }
 
 model PasswordResetToken {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  userId    BigInt    @map("user_id") @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
+  userId    BigInt    @map("user_id") 
   token     String    @unique @map("token") @db.VarChar(100)
   expiresAt DateTime  @map("expires_at")
   createdAt DateTime? @map("created_at")
@@ -463,8 +463,8 @@ model PasswordResetToken {
 }
 
 model EmailVerificationToken {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  userId    BigInt    @unique @map("user_id") @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
+  userId    BigInt    @unique @map("user_id") 
   token     String    @unique @map("token") @db.VarChar(100)
   expiresAt DateTime  @map("expires_at")
   createdAt DateTime? @map("created_at")
@@ -474,14 +474,14 @@ model EmailVerificationToken {
 }
 
 model Banner {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
   title     String    @default("") @db.VarChar(255)
   subtitle  String?   @db.VarChar(500)
   image     String    @map("image_url") @db.VarChar(1000)
   link      String?   @db.VarChar(1000)
   ctaText   String?   @map("link_label") @db.VarChar(100)
   location  String    @default("default") @map("slot") @db.VarChar(50)
-  sortOrder Int       @default(0) @map("sort_order") @db.UnsignedInt
+  sortOrder Int       @default(0) @map("sort_order") 
   isActive  Boolean   @default(true) @map("is_active")
   startsAt  DateTime? @map("starts_at")
   endsAt    DateTime? @map("ends_at")
@@ -494,12 +494,12 @@ model Banner {
 }
 
 model Review {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  userId    BigInt    @map("user_id") @db.UnsignedBigInt
-  productId BigInt    @map("product_id") @db.UnsignedBigInt
-  rating    Int       @db.UnsignedInt
+  id        BigInt    @id @default(autoincrement()) 
+  userId    BigInt    @map("user_id") 
+  productId BigInt    @map("product_id") 
+  rating    Int       
   title     String?   @db.Text
-  body      String?   @db.LongText
+  body      String?   @db.Text
   status    String    @default("pending") @db.VarChar(30)
   reply     String?   @db.Text
   repliedAt DateTime? @map("replied_at")
@@ -514,8 +514,8 @@ model Review {
 }
 
 model OrderMeta {
-  id        BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
-  orderId   BigInt    @map("order_id") @db.UnsignedBigInt
+  id        BigInt    @id @default(autoincrement()) 
+  orderId   BigInt    @map("order_id") 
   key       String    @map("meta_key") @db.VarChar(80)
   value     String?   @map("meta_value") @db.Text
   createdAt DateTime? @map("created_at")

@@ -54,14 +54,14 @@ function WishlistItemCard({ item }: { item: WishlistItemData }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={image} alt="" className="wishlist-card__img" />
         ) : (
-          <div className="wishlist-card__placeholder">Nike</div>
+          <div className="wishlist-card__placeholder">Lumi</div>
         )}
       </Link>
 
       <div className="wishlist-card__body">
         <div className="wishlist-card__info">
           <span className="wishlist-card__category">
-            {item.product.primaryCategory?.name ?? "Nike"}
+            {item.product.primaryCategory?.name ?? "Lumi Beauty"}
           </span>
           <Link href={`/product/${item.product.slug}`} className="wishlist-card__name">
             {item.product.name}

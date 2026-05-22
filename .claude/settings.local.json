@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(PGPASSWORD=211004 psql -U postgres -d lumi_beauty -h 127.0.0.1 -c \"SELECT name, slug FROM categories ORDER BY sort_order;\")"
+    ]
+  }
+}

@@ -230,7 +230,7 @@ export function CheckoutForm({ user, defaultAddress, cart, paymentStatus, paymen
             <p className="co-success__msg">
               {paymentMethod === "vnpay"
                 ? "Bạn sẽ được chuyển hướng đến cổng thanh toán VNPay để hoàn tất. Không đóng trình duyệt."
-                : "Cảm ơn bạn đã đặt hàng tại Nike Performance Store. Đơn hàng sẽ được xử lý và giao trong 2–5 ngày làm việc."}
+                : "Cảm ơn bạn đã đặt hàng tại Lumi Beauty. Đơn hàng sẽ được xử lý và giao trong 2–5 ngày làm việc."}
             </p>
             <div className="co-success__actions">
               <button

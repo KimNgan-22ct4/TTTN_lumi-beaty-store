@@ -12,9 +12,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getProductData(slug);
-  if (!data) return { title: "Sản phẩm — Nike Performance Store" };
+  if (!data) return { title: "Sản phẩm — Lumi Beauty" };
   return {
-    title: `${data.product.name} — Nike Performance Store`,
+    title: `${data.product.name} — Lumi Beauty`,
     description: data.product.excerpt ?? data.product.name,
   };
 }
@@ -82,7 +82,7 @@ export default async function ProductPage({
             <img src={mainImg} alt={product.name} className="product-detail-page__main-img" />
           ) : (
             <div className="product-detail-page__main-img product-detail-page__main-img--empty">
-              Nike
+              Lumi Beauty
             </div>
           )}
 
@@ -106,7 +106,7 @@ export default async function ProductPage({
 
         <div className="product-detail-page__info">
           <div className="product-info__category">
-            {product.primaryCategory?.name ?? "Nike"}
+            {product.primaryCategory?.name ?? "Lumi Beauty"}
           </div>
           <h1 className="product-info__name">{product.name}</h1>
 

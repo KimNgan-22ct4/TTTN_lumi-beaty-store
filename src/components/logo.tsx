@@ -1,10 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/**
- * Swoosh: Wikimedia Commons â€” https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg
- * (file Ä‘áº·t táº¡i /public/nike-swoosh.svg; kiá»ƒm tra Ä‘iá»u khoáº£n sá»­ dá»¥ng thÆ°Æ¡ng hiá»‡u khi dÃ¹ng thÆ°Æ¡ng máº¡i).
- */
 type LogoProps = {
   compact?: boolean;
   href?: string | null;
@@ -15,14 +11,15 @@ export function Logo({ compact = false, href = "/" }: LogoProps) {
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/nike-swoosh.svg"
-        alt="Nike"
+        src="/lumi-beauty-logo.svg"
+        alt="Lumi Beauty"
         className={`logo-img block w-auto ${compact ? "logo-img--compact" : ""}`}
-        width={110}
-        height={40}
+        width={160}
+        height={compact ? 36 : 48}
         decoding="async"
+        style={{ height: compact ? "36px" : "48px", width: "auto" }}
       />
-      {!compact ? <span className="logo-sub">Performance Store</span> : null}
+      {!compact ? <span className="logo-sub">Mỹ phẩm cao cấp</span> : null}
     </>
   );
 

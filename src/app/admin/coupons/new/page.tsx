@@ -1,6 +1,6 @@
 import { AdminCouponForm } from "@/components/admin-coupon-form";
 
-export const metadata = { title: "Tạo mã giảm giá — Nike Admin" };
+export const metadata = { title: "Tạo mã giảm giá — Lumi Admin" };
 
 export default function AdminCouponNewPage() {
   return (

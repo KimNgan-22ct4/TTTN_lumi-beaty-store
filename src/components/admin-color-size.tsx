@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
-import { useToast } from "@/components/toast-provider";
 
 type Props = {
   productId?: bigint;
@@ -16,15 +15,23 @@ const COLOR_PRESETS = [
   { name: "Trắng", value: "#f5f5f5" },
   { name: "Xám", value: "#9ca3af" },
   { name: "Đỏ", value: "#dc2626" },
-  { name: "Xanh navy", value: "#1e3a5f" },
-  { name: "Xanh dương", value: "#2563eb" },
-  { name: "Xanh lá", value: "#16a34a" },
-  { name: "Vàng", value: "#ca8a04" },
-  { name: "Cam", value: "#ea580c" },
-  { name: "Hồng", value: "#db2777" },
-  { name: "Tím", value: "#7c3aed" },
-  { name: "Beige", value: "#d4b896" },
+  { name: "Nude", value: "#d4b896" },
+  { name: "Hồng nhạt", value: "#fecdd3" },
+  { name: "Hồng đậm", value: "#db2777" },
+  { name: "Đỏ Ruby", value: "#9f1239" },
+  { name: "Cam đất", value: "#ea580c" },
   { name: "Nâu", value: "#78350f" },
+  { name: "Tím", value: "#7c3aed" },
+  { name: "Beige", value: "#e8d5c0" },
+  { name: "Vàng Gold", value: "#ca8a04" },
+];
+
+// Cosmetic volume / shade presets
+const VOLUME_PRESETS = [
+  "5ml", "10ml", "15ml", "20ml", "25ml", "30ml",
+  "50ml", "60ml", "75ml", "100ml", "120ml", "150ml",
+  "200ml", "250ml", "500ml",
+  "1g", "3g", "5g",
 ];
 
 export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
@@ -61,18 +68,18 @@ export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
     }
   }
 
-  function toggleSizeQuick(sz: string) {
-    if (sizes.includes(sz)) removeSize(sz);
-    else addSize(sz);
+  function toggleVolumeQuick(vol: string) {
+    if (sizes.includes(vol)) removeSize(vol);
+    else addSize(vol);
   }
 
   return (
     <div className="admin-form-card">
-      <h2 className="admin-form-card__title">Màu sắc & Kích cỡ</h2>
+      <h2 className="admin-form-card__title">Màu sắc / Shade & Dung tích / Volume</h2>
 
-      {/* Màu sắc */}
+      {/* Màu sắc / Shade */}
       <div className="form-field">
-        <label>Màu sắc</label>
+        <label>Màu sắc / Shade (tông son, bảng phấn…)</label>
         <div className="color-size-tags">
           {colors.length === 0 && (
             <span style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Chưa chọn màu nào</span>
@@ -117,7 +124,7 @@ export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
             onKeyDown={(e) => {
               if (e.key === "Enter") { e.preventDefault(); addColor(newColor); }
             }}
-            placeholder="Nhập tên màu khác (VD: Hồng sen)"
+            placeholder="Nhập tên shade/màu (VD: Ruby Woo, Nude Pink…)"
           />
           <button
             type="button"
@@ -130,12 +137,12 @@ export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
         </div>
       </div>
 
-      {/* Kích cỡ */}
+      {/* Dung tích / Volume */}
       <div className="form-field">
-        <label>Kích cỡ</label>
+        <label>Dung tích / Volume (ml, g, oz…)</label>
         <div className="color-size-tags">
           {sizes.length === 0 && (
-            <span style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Chưa chọn kích cỡ nào</span>
+            <span style={{ color: "#9ca3af", fontSize: "0.78rem" }}>Chưa chọn dung tích nào</span>
           )}
           {sizes.map((s) => (
             <span key={s} className="color-size-tag">
@@ -152,14 +159,14 @@ export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
         </div>
 
         <div className="size-quick-btns" style={{ marginTop: "0.5rem", display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-          {["XS", "S", "M", "L", "XL", "2XL", "3XL", "28", "29", "30", "31", "32", "33", "34", "36", "38", "40", "41", "42", "43", "44"].map((sz) => (
+          {VOLUME_PRESETS.map((vol) => (
             <button
-              key={sz}
+              key={vol}
               type="button"
-              className={`size-quick-btn ${sizes.includes(sz) ? "is-selected" : ""}`}
-              onClick={() => toggleSizeQuick(sz)}
+              className={`size-quick-btn ${sizes.includes(vol) ? "is-selected" : ""}`}
+              onClick={() => toggleVolumeQuick(vol)}
             >
-              {sz}
+              {vol}
             </button>
           ))}
         </div>
@@ -173,7 +180,7 @@ export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
             onKeyDown={(e) => {
               if (e.key === "Enter") { e.preventDefault(); addSize(newSize); }
             }}
-            placeholder="Nhập kích cỡ khác (VD: 35, UNIQUE)"
+            placeholder="Nhập dung tích khác (VD: 180ml, 2.5oz, UNIQUE…)"
           />
           <button
             type="button"

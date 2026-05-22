@@ -24,11 +24,11 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nike Performance Store",
-    template: "%s | Nike Store",
+    default: "Lumi Beauty — Mỹ phẩm cao cấp cho phụ nữ",
+    template: "%s | Lumi Beauty",
   },
   description:
-    "Giày, quần áo và phụ kiện thể thao — lấy cảm hứng từ tinh thần Nike: hiệu năng, phong cách và Just Do It.",
+    "Lumi Beauty — Khám phá bộ sưu tập mỹ phẩm cao cấp: Skincare, Makeup, Serum, Cleanser, Nước hoa. Tỏa sáng mỗi ngày.",
 };
 
 const extensionAttributeSanitizer = `

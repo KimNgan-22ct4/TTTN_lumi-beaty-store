@@ -1,7 +1,7 @@
 import { ResetPasswordClient } from "@/components/reset-password-client";
 
 export const metadata = {
-  title: "Đặt lại mật khẩu — Nike Performance Store",
+  title: "Đặt lại mật khẩu — Lumi Beauty",
   robots: "noindex, nofollow",
 };
 

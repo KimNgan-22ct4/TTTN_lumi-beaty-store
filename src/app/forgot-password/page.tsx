@@ -1,7 +1,7 @@
 import { ForgotPasswordForm } from "@/components/forgot-password-client";
 
 export const metadata = {
-  title: "Quên mật khẩu — Nike Performance Store",
+  title: "Quên mật khẩu — Lumi Beauty",
   robots: "noindex, nofollow",
 };
 

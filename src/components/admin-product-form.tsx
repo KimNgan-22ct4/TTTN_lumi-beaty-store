@@ -168,7 +168,7 @@ export function AdminProductForm({ product, categories, selectedCategoryId = "",
               className="form-input"
               defaultValue={product?.name ?? ""}
               required
-              placeholder="Ví dụ: Nike Air Max 90"
+              placeholder="Ví dụ: Laneige Water Sleeping Mask"
             />
           </div>
 

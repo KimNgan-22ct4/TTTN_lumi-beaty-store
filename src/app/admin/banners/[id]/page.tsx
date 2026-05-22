@@ -15,7 +15,7 @@ function toDateTimeLocal(d: Date | string | null | undefined): string {
 
 export async function generateMetadata({ params }: PageProps) {
   const { id } = await params;
-  return { title: `Sửa banner #${id} — Nike Admin` };
+  return { title: `Sửa banner #${id} — Lumi Admin` };
 }
 
 export default async function AdminBannerEditPage({ params }: PageProps) {

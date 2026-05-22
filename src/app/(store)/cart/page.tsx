@@ -4,7 +4,7 @@ import { formatCurrency } from "@/lib/utils";
 import { CartCouponSection } from "@/components/cart-coupon-section";
 import { CartItemRow } from "@/components/cart-item-row";
 
-export const metadata = { title: "Giỏ hàng — Nike Performance Store" };
+export const metadata = { title: "Giỏ hàng — Lumi Beauty" };
 
 export default async function CartPage() {
   const cart = await getCartData();

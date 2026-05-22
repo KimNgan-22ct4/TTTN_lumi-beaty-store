@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     where: { id: BigInt(id) },
     select: { name: true },
   });
-  return { title: cat ? `Sửa: ${cat.name} — Nike Admin` : "Sửa danh mục — Nike Admin" };
+  return { title: cat ? `Sửa: ${cat.name} — Lumi Admin` : "Sửa danh mục — Lumi Admin" };
 }
 
 export default async function EditCategoryPage({ params }: { params: Promise<{ id: string }> }) {

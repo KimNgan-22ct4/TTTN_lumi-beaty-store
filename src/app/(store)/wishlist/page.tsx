@@ -2,7 +2,7 @@ import Link from "next/link";
 import { WishlistPageClient } from "@/components/wishlist-page-client";
 import { getWishlistData } from "@/lib/store";
 
-export const metadata = { title: "Yêu thích — Nike Performance Store" };
+export const metadata = { title: "Yêu thích — Lumi Beauty" };
 
 export default async function WishlistPage() {
   const wishlist = await getWishlistData();

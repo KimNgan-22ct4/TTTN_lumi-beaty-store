@@ -10,8 +10,8 @@ import {
 import { getPostsData } from "@/lib/store";
 
 export const metadata = {
-  title: "Tin tức — Nike Performance Store",
-  description: "Cập nhật tin tức, xu hướng thời trang và câu chuyện từ Nike Performance Store.",
+  title: "Beauty Blog — Lumi Beauty",
+  description: "Cập nhật xu hướng làm đẹp, tips skincare và câu chuyện từ Lumi Beauty.",
 };
 export const dynamic = "force-dynamic";
 import { excerpt, formatCompactDate } from "@/lib/utils";

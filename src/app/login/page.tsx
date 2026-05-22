@@ -4,7 +4,7 @@ import { loginAction } from "@/app/actions/auth";
 import { Logo } from "@/components/logo";
 
 export const metadata = {
-  title: "Đăng nhập — Nike Performance Store",
+  title: "Đăng nhập — Lumi Beauty",
   robots: "noindex, nofollow",
 };
 
@@ -27,9 +27,9 @@ export default async function LoginPage({
               <Logo />
             </div>
             <div className="login-title-area">
-              <h1 className="login-hero-title">Chào mừng<br />đến Nike Store</h1>
+              <h1 className="login-hero-title">Chào mừng<br />đến Lumi Beauty</h1>
               <p className="login-hero-sub">
-                Đăng nhập để quản lý đơn hàng, wishlist và<br />ưu đãi dành cho thành viên.
+                Đăng nhập để quản lý đơn hàng, wishlist và<br />ưu đãi làm đẹp dành cho thành viên.
               </p>
             </div>
           </div>

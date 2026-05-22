@@ -81,15 +81,13 @@ function ResetForm({ token }: { token: string }) {
           <div className="login-bg-overlay">
             <div className="login-logo-area">
               <Link href="/" className="store-logo-link">
-                <svg height="50" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-label="Nike Logo">
-                  <path d="M30 10 L50 50 L40 50 L30 30 L20 50 L10 50 Z" fill="white"/>
-                </svg>
+                <img src="/lumi-beauty-logo.svg" alt="Lumi Beauty" style={{ height: "40px", filter: "brightness(0) invert(1)" }} />
               </Link>
             </div>
             <div className="login-title-area">
               <h1 className="login-hero-title">Tạo mật<br />khẩu mới</h1>
               <p className="login-hero-sub">
-                Nhập mật khẩu mới cho tài khoản<br />Nike Store của bạn.
+                Nhập mật khẩu mới cho tài khoản<br />Lumi Beauty của bạn.
               </p>
             </div>
           </div>

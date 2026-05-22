@@ -6,7 +6,7 @@ import { getCatalogData } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Tìm kiếm — Nike Performance Store" };
+export const metadata = { title: "Tìm kiếm — Lumi Beauty" };
 
 function firstStr(v: string | string[] | undefined) {
   return Array.isArray(v) ? v[0] : v;
@@ -45,7 +45,7 @@ export default async function SearchPage({
         <Suspense>
           <SearchBar
             defaultValue={q}
-            placeholder="Tìm sản phẩm, công nghệ Nike, phong cách…"
+            placeholder="Tìm sản phẩm mỹ phẩm, skincare, makeup…"
             size="large"
           />
         </Suspense>
@@ -116,7 +116,7 @@ export default async function SearchPage({
             <section className="search-page__suggestions">
               <h2 className="search-page__suggestions-title">Gợi ý tìm kiếm</h2>
               <div className="search-page__suggestion-tags">
-                {["Nike Air Max", "Nike Dri-FIT", "Air Jordan", "Nike React", "Giày chạy bộ", "Áo thể thao", "Nike Flywire", "Phụ kiện Nike"].map((tag) => (
+                {["Skincare", "Serum", "Makeup", "Foundation", "Nước hoa", "Cleanser", "Sunscreen", "Dưỡng ẩm"].map((tag) => (
                   <Link
                     key={tag}
                     href={`/search?q=${encodeURIComponent(tag)}`}

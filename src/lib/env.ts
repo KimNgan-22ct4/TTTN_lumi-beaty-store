@@ -1,5 +1,5 @@
 const DEFAULT_DEV_BASE_URL = "http://localhost:3000";
-const DEFAULT_DEV_DATABASE_URL = "mysql://root:@127.0.0.1:3306/store_rebuild";
+const DEFAULT_DEV_DATABASE_URL = "postgresql://postgres:211004@127.0.0.1:5432/lumi_beauty";
 
 function readEnv(name: string) {
   const value = process.env[name]?.trim();
@@ -21,7 +21,7 @@ export function getDatabaseUrl() {
   throw new Error(
     buildMissingEnvMessage(
       "DATABASE_URL",
-      "Set it in Railway Variables using the MariaDB/MySQL connection string.",
+      "Set it in Railway Variables using the PostgreSQL connection string.",
     ),
   );
 }

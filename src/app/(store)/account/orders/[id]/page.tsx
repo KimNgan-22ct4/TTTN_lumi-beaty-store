@@ -7,7 +7,7 @@ import type { AddressData } from "@/components/order-detail";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return { title: `Đơn hàng #${id} — Nike Performance Store` };
+  return { title: `Đơn hàng #${id} — Lumi Beauty` };
 }
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {

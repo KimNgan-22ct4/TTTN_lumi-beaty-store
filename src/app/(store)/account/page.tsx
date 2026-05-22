@@ -5,7 +5,7 @@ import { getAccountData } from "@/lib/store";
 import { AccountTabs } from "@/components/account-tabs";
 import { Info } from "lucide-react";
 
-export const metadata = { title: "Tài khoản — Nike Performance Store" };
+export const metadata = { title: "Tài khoản — Lumi Beauty" };
 
 function EmailVerificationBanner({ emailVerifiedAt }: { emailVerifiedAt: Date | null }) {
   if (emailVerifiedAt) return null;

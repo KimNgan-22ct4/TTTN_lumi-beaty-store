@@ -6,7 +6,7 @@ import { useRef, useState, type FormEvent } from "react";
 
 export function SearchBar({
   defaultValue = "",
-  placeholder = "Tìm sản phẩm, công nghệ Nike…",
+  placeholder = "Tìm sản phẩm mỹ phẩm, skincare…",
   size = "default",
 }: {
   defaultValue?: string;

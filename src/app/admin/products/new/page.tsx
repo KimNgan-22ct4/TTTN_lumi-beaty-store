@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { AdminProductForm } from "@/components/admin-product-form";
 
-export const metadata = { title: "Tạo sản phẩm — Nike Admin" };
+export const metadata = { title: "Tạo sản phẩm — Lumi Admin" };
 
 export default async function NewProductPage() {
   const categories = await prisma.category.findMany({

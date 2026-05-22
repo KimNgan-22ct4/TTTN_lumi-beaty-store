@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Giới thiệu — Nike Performance Store",
-  description: "Tìm hiểu về Nike Performance Store — thời trang thể thao chất lượng cao.",
+  title: "Giới thiệu — Lumi Beauty",
+  description: "Tìm hiểu về Lumi Beauty — thương hiệu mỹ phẩm cao cấp dành cho phụ nữ Việt Nam.",
 };
 export const dynamic = "force-dynamic";
 import { ProductCard } from "@/components/product-card";
@@ -20,7 +20,7 @@ import { getHeaderCounts, getHomeData, getPageData } from "@/lib/store";
 import { imageUrl } from "@/lib/utils";
 
 const HERO_FALLBACK =
-  "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1600&q=82";
+  "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1600&q=82";
 
 export default async function AboutPage() {
   const [page, home, counts, user] = await Promise.all([
@@ -36,9 +36,9 @@ export default async function AboutPage() {
   const heroImage = imageUrl(heroPath) ?? HERO_FALLBACK;
 
   const PROMO_FALLBACKS = [
-    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80",
-    "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=400&q=80",
-    "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80",
+    "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80",
   ];
   const collageSources = [
     home.newestProducts[0],
@@ -104,17 +104,15 @@ export default async function AboutPage() {
           ) : (
             <>
               <p>
-                <strong>Nike</strong> là thương hiệu đồ thể thao toàn cầu, nổi tiếng với giày chạy,
-                bóng rổ, training và phong cách sống năng động. Công ty được thành lập tại Mỹ
-                (tiền thân Blue Ribbon Sports, 1964), đổi tên thành Nike vào 1971 — lấy cảm hứng
-                từ nữ thần chiến thắng Hy Lạp Nikē. Slogan <em>Just Do It</em> và đường Swoosh
-                là biểu tượng của sự kiên trì, tốc độ và đổi mới trong thi đấu cũng như tập luyện
-                hằng ngày.
+                <strong>Lumi Beauty</strong> là thương hiệu mỹ phẩm cao cấp dành riêng cho phụ nữ
+                Việt Nam, được thành lập với sứ mệnh mang đến những sản phẩm làm đẹp chính hãng,
+                chất lượng quốc tế với trải nghiệm mua sắm tiện lợi và uy tín nhất.
               </p>
               <p>
-                Storefront này trưng bày sản phẩm thật từ hệ thống của bạn theo tinh thần retail
-                thể thao: ưu tiên hiệu năng, thoải mái và trải nghiệm mua sắm rõ ràng — từ giày
-                chạy, giày bóng rổ đến áo quần training và phụ kiện.
+                Chúng tôi tuyển chọn kỹ lưỡng từ các thương hiệu hàng đầu thế giới như La Mer,
+                SK-II, Charlotte Tilbury, NARS, MAC, Chanel — đảm bảo 100% hàng chính hãng, có tem
+                chống giả và chế độ đổi trả minh bạch. Slogan <em>Tỏa sáng mỗi ngày</em> là cam
+                kết của Lumi Beauty với mỗi khách hàng.
               </p>
             </>
           )}
@@ -123,15 +121,15 @@ export default async function AboutPage() {
         <section className="about-page__services">
           <div className="about-page__service">
             <Truck className="about-page__service-icon" size={26} strokeWidth={1.25} />
-            <p>Miễn phí vận chuyển cho đơn hàng từ 1.5tr</p>
+            <p>Miễn phí vận chuyển cho đơn hàng từ 500K</p>
           </div>
           <div className="about-page__service">
             <Banknote className="about-page__service-icon" size={26} strokeWidth={1.25} />
-            <p>Trả góp lãi suất 0% lên tới 30 ngày</p>
+            <p>100% hàng chính hãng — hoàn tiền nếu không đúng</p>
           </div>
           <div className="about-page__service">
             <CreditCard className="about-page__service-icon" size={26} strokeWidth={1.25} />
-            <p>Hỗ trợ nhiều phương thức thanh toán khác nhau</p>
+            <p>Hỗ trợ nhiều phương thức thanh toán linh hoạt</p>
           </div>
         </section>
 
@@ -150,13 +148,13 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="about-page__promo-copy">
-            <p className="about-page__promo-kicker">NIKE PERFORMANCE</p>
+            <p className="about-page__promo-kicker">LUMI BEAUTY</p>
             <h2 className="about-page__promo-title">
-              SẴN SÀNG
+              TỎA SÁNG
               <br />
-              CHO MỌI
+              MỖI
               <br />
-              BUỔI TẬP
+              NGÀY
             </h2>
             <Link href="/shop" className="about-page__pill-btn">
               Mua ngay
@@ -165,7 +163,7 @@ export default async function AboutPage() {
         </section>
 
         <section className="about-page__bestsellers">
-          <p className="about-page__bestsellers-kicker">Nike Store</p>
+          <p className="about-page__bestsellers-kicker">Lumi Beauty</p>
           <div className="about-page__bestsellers-head">
             <h2 className="about-page__bestsellers-title">Sản phẩm bán chạy</h2>
             <Link href="/shop" className="about-page__pill-btn about-page__pill-btn--ghost">
@@ -180,9 +178,9 @@ export default async function AboutPage() {
         </section>
 
         <section className="about-page__instagram">
-          <h2 className="about-page__instagram-title">@instagram</h2>
+          <h2 className="about-page__instagram-title">@lumibeauty.vn</h2>
           <p className="about-page__instagram-hint">
-            Theo dõi để xem lookbook và drop mới
+            Theo dõi để xem lookbook và drop sản phẩm mới nhất
           </p>
           <div className="about-page__instagram-grid">
             {Array.from({ length: 6 }).map((_, i) => (

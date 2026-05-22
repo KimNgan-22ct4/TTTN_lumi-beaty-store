@@ -1,6 +1,6 @@
 import { AdminBannerForm } from "@/components/admin-banner-form";
 
-export const metadata = { title: "Tạo banner — Nike Admin" };
+export const metadata = { title: "Tạo banner — Lumi Admin" };
 
 export default function AdminBannerNewPage() {
   return (

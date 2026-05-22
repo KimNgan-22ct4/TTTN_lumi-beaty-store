@@ -3,7 +3,7 @@ import { Logo } from "@/components/logo";
 import { RegisterForm } from "@/components/register-form";
 
 export const metadata = {
-  title: "Tạo tài khoản — Nike Performance Store",
+  title: "Tạo tài khoản — Lumi Beauty",
 };
 
 export default async function RegisterPage() {
@@ -23,10 +23,10 @@ export default async function RegisterPage() {
             </div>
             <div className="login-title-area">
               <h1 className="login-hero-title">
-                Tham gia<br />Nike Store
+                Tham gia<br />Lumi Beauty
               </h1>
               <p className="login-hero-sub">
-                Tạo tài khoản để nhận ưu đãi thành viên,<br />
+                Tạo tài khoản để nhận ưu đãi làm đẹp,<br />
                 theo dõi đơn hàng và lưu wishlist riêng.
               </p>
             </div>

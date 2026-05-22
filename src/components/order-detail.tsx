@@ -2,6 +2,7 @@
 
 import { useActionState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Package, Truck, CreditCard, User, MapPin } from "lucide-react";
 import { formatCurrency, imageUrl } from "@/lib/utils";
 import { cancelOrderAction, type AccountActionResult } from "@/app/actions/account";
@@ -146,10 +147,10 @@ export function OrderDetailClient({ order }: { order: Order }) {
                   <Link
                     href={item.product?.slug ? `/product/${item.product.slug}` : "#"}
                     className="od-item__img"
+                    style={{ position: "relative" }}
                   >
                     {img ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={img} alt={item.productName} />
+                      <Image src={img} alt={item.productName} fill sizes="80px" />
                     ) : (
                       <div className="od-item__img-placeholder" />
                     )}

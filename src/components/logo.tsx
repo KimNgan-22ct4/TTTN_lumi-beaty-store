@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 type LogoProps = {
@@ -9,14 +10,12 @@ type LogoProps = {
 export function Logo({ compact = false, href = "/" }: LogoProps) {
   const content: ReactNode = (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src="/lumi-beauty-logo.svg"
         alt="Lumi Beauty"
         className={`logo-img block w-auto ${compact ? "logo-img--compact" : ""}`}
         width={160}
         height={compact ? 36 : 48}
-        decoding="async"
         style={{ height: compact ? "36px" : "48px", width: "auto" }}
       />
       {!compact ? <span className="logo-sub">Mỹ phẩm cao cấp</span> : null}

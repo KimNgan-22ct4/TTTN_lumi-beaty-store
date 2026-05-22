@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   updateCartItemAction,
   removeCartItemAction,
@@ -56,10 +57,9 @@ export function CartItemRow({ item }: { item: CartItemData }) {
   return (
     <article className="cart-item">
       <div className="cart-item__info">
-        <Link href={`/product/${item.product.slug}`} className="cart-item__img">
+        <Link href={`/product/${item.product.slug}`} className="cart-item__img" style={{ position: "relative" }}>
           {img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={img} alt={item.productName} />
+            <Image src={img} alt={item.productName} fill sizes="80px" />
           ) : (
             <div className="cart-item__img-placeholder">Lumi</div>
           )}

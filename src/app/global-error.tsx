@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ToastProvider } from "@/components/toast-provider";
 
 export default function GlobalError({
   error,

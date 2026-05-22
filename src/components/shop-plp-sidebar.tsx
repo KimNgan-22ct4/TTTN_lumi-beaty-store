@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense } from "react";
 import {
   ShopPlpCategoryFilter,
@@ -8,7 +9,6 @@ import {
   ShopPlpSizeFilter,
   type ShopCategoryNavSerial,
 } from "@/components/shop-plp-filters";
-import { ShopSortSelect } from "@/components/shop-sort-select";
 import { formatCurrency, imageUrl } from "@/lib/utils";
 
 type Popular = {
@@ -74,8 +74,7 @@ export function ShopPlpSidebar({
                   <Link href={`/product/${p.slug}`} className="shop-popular__row">
                     <div className="shop-popular__thumb">
                       {img ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt="" width={56} height={56} />
+                        <Image src={img} alt="" width={56} height={56} />
                       ) : null}
                     </div>
                     <div className="shop-popular__meta">

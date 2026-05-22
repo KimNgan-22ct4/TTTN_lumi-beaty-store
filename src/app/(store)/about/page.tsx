@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Banknote,
   CreditCard,
@@ -67,9 +68,8 @@ export default async function AboutPage() {
         </nav>
       </header>
 
-      <section className="about-page__hero">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroImage} alt="" className="about-page__hero-img" />
+      <section className="about-page__hero" style={{ position: "relative" }}>
+        <Image src={heroImage} alt="" className="about-page__hero-img" fill sizes="100vw" />
       </section>
 
       <nav className="about-page__quick" aria-label="Lối tắt">
@@ -140,9 +140,9 @@ export default async function AboutPage() {
                 <div
                   key={tile.key}
                   className={`about-page__promo-tile about-page__promo-tile--${i + 1}`}
+                  style={{ position: "relative" }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={tile.src} alt="" />
+                  <Image src={tile.src} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" />
                 </div>
               ))}
             </div>

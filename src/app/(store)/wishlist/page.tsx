@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { WishlistPageClient } from "@/components/wishlist-page-client";
 import { getWishlistData } from "@/lib/store";
 

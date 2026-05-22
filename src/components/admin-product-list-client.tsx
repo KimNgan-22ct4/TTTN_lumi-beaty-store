@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, Plus } from "lucide-react";
+import Image from "next/image";
+import { Search } from "lucide-react";
 
 type Category = { id: bigint; name: string; parentId: bigint | null };
 type ProductImage = { isPrimary: boolean; path: string };
@@ -135,12 +136,14 @@ export function AdminProductListClient({
               <tr key={product.id.toString()}>
                 <td>
                   <Link href={`/admin/products/${product.id}`}>
-                    <div className="admin-product-thumb">
+                    <div className="admin-product-thumb" style={{ position: "relative" }}>
                       {product.images[0] ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={product.images[0].path}
                           alt={product.name}
+                          fill
+                          sizes="60px"
+                          style={{ objectFit: "cover" }}
                         />
                       ) : (
                         <div className="admin-product-thumb__empty" />

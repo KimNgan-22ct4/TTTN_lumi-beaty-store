@@ -4,6 +4,7 @@ import { useActionState, useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Plus, Minus } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   updateCartItemAction,
   removeCartItemAction,
@@ -29,7 +30,7 @@ type MiniCartProps = {
 };
 
 function MiniCartItemRow({ item }: { item: CartItem }) {
-  const { success: toastSuccess, error: toastError } = useToast();
+  const { error: toastError } = useToast();
 
   const [updateState, updateAction, updatePending] = useActionState(
     (_s: CommerceActionResult | null, formData: FormData) =>
@@ -69,10 +70,10 @@ function MiniCartItemRow({ item }: { item: CartItem }) {
       <Link
         href={`/product/${item.product.slug}`}
         className="mini-cart__img"
+        style={{ position: "relative" }}
       >
         {img ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={item.productName} />
+          <Image src={img} alt={item.productName} fill sizes="80px" />
         ) : null}
       </Link>
       <div className="mini-cart__meta">

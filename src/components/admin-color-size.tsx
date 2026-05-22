@@ -34,7 +34,7 @@ const VOLUME_PRESETS = [
   "1g", "3g", "5g",
 ];
 
-export function AdminColorSize({ productId, colors, sizes, onChange }: Props) {
+export function AdminColorSize({ productId: _productId, colors, sizes, onChange }: Props) {
   const [newColor, setNewColor] = useState("");
   const [newSize, setNewSize] = useState("");
 

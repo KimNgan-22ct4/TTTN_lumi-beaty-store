@@ -80,11 +80,6 @@ function slugify(text: string): string {
     .slice(0, 80);
 }
 
-/** Chuyển "2.000.000" → 2000000 */
-function parseVnd(raw: string): string {
-  return raw.replace(/\D/g, "") || "0";
-}
-
 /** Chuyển 2000000 → "2.000.000" */
 function formatVnd(raw: string): string {
   const num = parseInt(raw.replace(/\D/g, ""), 10);

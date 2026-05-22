@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Plus } from "lucide-react";
 import { imageUrl } from "@/lib/utils";
 import {
   discountPercent,

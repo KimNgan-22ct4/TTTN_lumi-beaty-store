@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ProductCard } from "@/components/product-card";
 import { ShopPlpRightColumn } from "@/components/shop-plp-right-column";
 import { ShopPlpSidebar } from "@/components/shop-plp-sidebar";

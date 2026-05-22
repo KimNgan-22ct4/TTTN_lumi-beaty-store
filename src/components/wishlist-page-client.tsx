@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import {
   moveWishlistItemToCartAction,
@@ -50,14 +51,13 @@ function WishlistItemCard({ item }: { item: WishlistItemData }) {
   }, [removeState]);
 
   const image = imageUrl(item.product.images[0]?.path);
-  const variantId = item.variant?.id ?? item.product.variants[0]?.id;
+  const _variantId = item.variant?.id ?? item.product.variants[0]?.id;
 
   return (
     <article className="wishlist-card">
-      <Link href={`/product/${item.product.slug}`} className="wishlist-card__media" tabIndex={-1} aria-hidden>
+      <Link href={`/product/${item.product.slug}`} className="wishlist-card__media" tabIndex={-1} aria-hidden style={{ position: "relative" }}>
         {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" className="wishlist-card__img" />
+          <Image src={image} alt="" className="wishlist-card__img" fill sizes="(max-width: 768px) 50vw, 25vw" />
         ) : (
           <div className="wishlist-card__placeholder">Lumi</div>
         )}

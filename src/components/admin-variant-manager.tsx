@@ -39,13 +39,11 @@ const STOCK_STATUS_LABELS: Record<string, string> = {
 function VariantRow({
   variant,
   productId,
-  onSave,
   onDelete,
   isNew = false,
 }: {
   variant?: ProductVariant;
   productId?: bigint;
-  onSave: (fd: FormData) => void;
   onDelete?: () => void;
   isNew?: boolean;
 }) {
@@ -57,7 +55,7 @@ function VariantRow({
     FormData
   >(isNew ? createVariantAction : updateVariantAction, null as unknown as VariantResult);
 
-  const [deleteState, deleteAction, isDeleting] = useActionState<
+  const [deleteState, deleteAction, _isDeleting] = useActionState<
     VariantResult,
     FormData
   >(deleteVariantAction, null as unknown as VariantResult);
@@ -297,7 +295,6 @@ export function AdminVariantManager({ productId, variants }: Props) {
           <VariantRow
             key={v.id.toString()}
             variant={v}
-            onSave={() => {}}
             onDelete={() => {}}
           />
         ))}
@@ -307,7 +304,6 @@ export function AdminVariantManager({ productId, variants }: Props) {
             variant={undefined}
             productId={newVariant.productId}
             isNew
-            onSave={() => setShowNew(false)}
           />
         )}
 

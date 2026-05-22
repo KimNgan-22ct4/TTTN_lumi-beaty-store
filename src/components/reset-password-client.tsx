@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useActionState, useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { resetPasswordAction, type ResetPasswordResult } from "@/app/actions/auth";
@@ -15,7 +16,7 @@ function ResetForm({ token }: { token: string }) {
   );
 
   // Read token from URL on mount (client-side only)
-  const [urlToken, setUrlToken] = useState(token);
+  const [urlToken, _setUrlToken] = useState(token);
 
   useEffect(() => {
     if (state?.ok && state.redirectTo) {
@@ -84,7 +85,7 @@ function ResetForm({ token }: { token: string }) {
           <div className="login-bg-overlay">
             <div className="login-logo-area">
               <Link href="/" className="store-logo-link">
-                <img src="/lumi-beauty-logo.svg" alt="Lumi Beauty" style={{ height: "40px", filter: "brightness(0) invert(1)" }} />
+                <Image src="/lumi-beauty-logo.svg" width={160} height={40} alt="Lumi Beauty" style={{ height: "40px", width: "auto", filter: "brightness(0) invert(1)" }} />
               </Link>
             </div>
             <div className="login-title-area">

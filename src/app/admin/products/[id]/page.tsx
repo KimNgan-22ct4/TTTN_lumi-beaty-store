@@ -1,17 +1,8 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { AdminProductForm } from "@/components/admin-product-form";
-import { AdminProductImages } from "@/components/admin-product-images";
 
 type Category = { id: bigint; name: string; parentId: bigint | null };
-
-type ProductImage = {
-  id: bigint;
-  path: string;
-  alt: string | null;
-  isPrimary: boolean;
-  sortOrder: number;
-};
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

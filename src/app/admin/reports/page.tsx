@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { formatCompactDate, formatCurrency } from "@/lib/utils";
 import { requireAdmin } from "@/lib/auth";
 import ReportsDashboard from "./reports-dashboard";
 
@@ -18,13 +17,10 @@ function pct(a: number, b: number): number {
 export default async function AdminReportsPage() {
   await requireAdmin();
 
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const [d7, d30, d90, d365] = [
+  const [d7, d30, d90] = [
     calcPeriod(7),
     calcPeriod(30),
     calcPeriod(90),
-    calcPeriod(365),
   ];
 
   // All-time stats
@@ -257,8 +253,6 @@ export default async function AdminReportsPage() {
   });
 
   // Serializable data
-  const fmt = (n: bigint | null | undefined) => formatCurrency(n ?? 0n);
-
   const funnelMap: Record<string, number> = {};
   funnelRaw.forEach((f) => {
     funnelMap[f.status] = f._count.id;

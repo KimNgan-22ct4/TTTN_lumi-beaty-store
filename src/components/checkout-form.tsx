@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { CheckCircle, CreditCard, Truck, Package } from "lucide-react";
 import { placeOrderAction } from "@/app/actions/checkout";
@@ -62,10 +63,9 @@ function SummaryPanel({ cart }: { cart: CheckoutFormProps["cart"] }) {
           const img = imageUrl(item.product.images[0]?.path);
           return (
             <li key={item.id.toString()} className="co-summary__item">
-              <div className="co-summary__item-img">
+              <div className="co-summary__item-img" style={{ position: "relative" }}>
                 {img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={img} alt={item.productName} />
+                  <Image src={img} alt={item.productName} fill sizes="64px" />
                 ) : null}
                 <span className="co-summary__item-qty">{item.quantity}</span>
               </div>

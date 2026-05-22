@@ -25,7 +25,6 @@ import {
   Calendar,
   Star,
   Heart,
-  LucideIcon,
 } from "lucide-react";
 
 // ── Types ──────────────────────────────────────────────────────────────────

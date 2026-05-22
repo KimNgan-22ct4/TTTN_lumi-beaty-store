@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
@@ -6,7 +7,7 @@ import { ProductDetailActions } from "@/components/product-detail-actions";
 import { ProductReviews } from "@/components/product-reviews";
 import { getProductData, getProductReviews } from "@/lib/store";
 import { getCurrentUser } from "@/lib/auth";
-import { discountPercent, formatCurrency, formatOptionTitle, imageUrl } from "@/lib/utils";
+import { discountPercent, formatCurrency, imageUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -78,8 +79,9 @@ export default async function ProductPage({
       <div className="product-detail-page__layout container-shell">
         <div className="product-detail-page__gallery">
           {mainImg ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={mainImg} alt={product.name} className="product-detail-page__main-img" />
+            <div className="product-detail-page__main-img" style={{ position: "relative" }}>
+              <Image src={mainImg} alt={product.name} fill sizes="(max-width: 768px) 100vw, 50vw" />
+            </div>
           ) : (
             <div className="product-detail-page__main-img product-detail-page__main-img--empty">
               Lumi Beauty
@@ -91,13 +93,9 @@ export default async function ProductPage({
               {product.images.slice(0, 5).map((img) => {
                 const url = imageUrl(img.path);
                 return url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={img.id.toString()}
-                    src={url}
-                    alt=""
-                    className="product-detail-page__thumb"
-                  />
+                  <div key={img.id.toString()} className="product-detail-page__thumb" style={{ position: "relative" }}>
+                    <Image src={url} alt="" fill sizes="120px" />
+                  </div>
                 ) : null;
               })}
             </div>

@@ -271,7 +271,7 @@ export async function resetPasswordAction(
 
 const VERIFY_TOKEN_EXPIRY_DAYS = 7;
 
-async function sendVerificationEmail(userId: bigint, email: string, name: string) {
+async function sendVerificationEmail(userId: bigint, email: string, _name: string) {
   await prisma.emailVerificationToken.deleteMany({ where: { userId } });
 
   const token = generateSecureToken();

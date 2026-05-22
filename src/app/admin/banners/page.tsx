@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { formatCompactDate } from "@/lib/utils";
 
@@ -41,11 +42,12 @@ export default async function AdminBannersPage() {
               {banners.map((banner) => (
                 <tr key={banner.id.toString()}>
                   <td>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={banner.image}
                       alt={banner.title ?? ""}
-                      style={{ width: 72, height: 40, objectFit: "cover", borderRadius: 4 }}
+                      width={72}
+                      height={40}
+                      style={{ objectFit: "cover", borderRadius: 4 }}
                     />
                   </td>
                   <td>

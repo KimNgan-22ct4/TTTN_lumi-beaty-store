@@ -32,24 +32,6 @@ const PAYMENT_OPTIONS = [
   { value: "refunded", label: "Hoàn tiền" },
 ];
 
-function StatusBadge({ value }: { value: string }) {
-  const clsMap: Record<string, string> = {
-    pending: "badge--yellow",
-    processing: "badge--blue",
-    shipped: "badge--purple",
-    delivered: "badge--green",
-    cancelled: "badge--gray",
-    paid: "badge--green",
-    failed: "badge--red",
-    refunded: "badge--gray",
-  };
-  return (
-    <span className={`admin-status-badge ${clsMap[value.toLowerCase()] ?? "badge--gray"}`}>
-      {value}
-    </span>
-  );
-}
-
 function OrderRowForm({ order }: { order: OrderRow }) {
   const { success: toastSuccess, error: toastError } = useToast();
   const prevState = useRef<AdminActionResult | null>(null);

@@ -2,6 +2,7 @@
 
 import { startTransition, useRef, useState } from "react";
 import { useActionState } from "react";
+import NextImage from "next/image";
 import { Upload, Star, Trash2, Image as ImageIcon } from "lucide-react";
 import {
   addProductImageAction,
@@ -26,7 +27,7 @@ type Props = {
 };
 
 export function AdminProductImages({ productId, images }: Props) {
-  const { success: toastSuccess, error: toastError } = useToast();
+  const { success: toastSuccess } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -125,11 +126,12 @@ export function AdminProductImages({ productId, images }: Props) {
         <div className="admin-images-grid">
           {images.map((img) => (
             <div key={img.id.toString()} className={`admin-image-card ${img.isPrimary ? "admin-image-card--primary" : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <div className="admin-image-card__thumb">
-                <img
+              <div className="admin-image-card__thumb" style={{ position: "relative" }}>
+                <NextImage
                   src={imageUrl(img.path) ?? img.path}
                   alt={img.alt ?? ""}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 200px"
                 />
                 {img.isPrimary && (
                   <div className="admin-image-card__primary-badge">

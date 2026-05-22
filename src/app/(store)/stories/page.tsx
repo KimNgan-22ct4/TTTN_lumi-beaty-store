@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CalendarDays, Eye, MessageCircle, User } from "lucide-react";
 import { StoriesNewsletter } from "@/components/stories-newsletter";
 import {
@@ -75,9 +76,8 @@ export default async function StoriesPage({
               excerpt(post.body, 200);
             return (
               <article key={post.id.toString()} className="news-card">
-                <div className="news-card__media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={d.image} alt="" className="news-card__img" loading="lazy" />
+                <div className="news-card__media" style={{ position: "relative" }}>
+                  <Image src={d.image} alt="" className="news-card__img" fill sizes="(max-width: 768px) 100vw, 50vw" />
                   <div className="news-card__tags">
                     {d.tags.map((tag) => (
                       <span key={tag} className="news-card__tag">
@@ -173,9 +173,8 @@ export default async function StoriesPage({
                 return (
                   <li key={post.id.toString()}>
                     <Link href={`/stories/${post.slug}`} className="news-sidebar__recent-link">
-                      <span className="news-sidebar__thumb">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={thumb} alt="" />
+                      <span className="news-sidebar__thumb" style={{ position: "relative", display: "block" }}>
+                        <Image src={thumb} alt="" fill sizes="60px" />
                       </span>
                       <span className="news-sidebar__recent-text">
                         <span className="news-sidebar__recent-title">{post.title}</span>

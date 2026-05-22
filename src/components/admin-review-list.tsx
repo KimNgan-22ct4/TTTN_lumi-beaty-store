@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Star, CheckCircle, XCircle, Trash2, MessageSquare, TrendingUp, Clock } from "lucide-react";
+import { Star, CheckCircle, XCircle, Trash2, MessageSquare, Clock } from "lucide-react";
 import {
   approveReviewAction,
   rejectReviewAction,
@@ -70,7 +70,7 @@ function ReviewCard({ review }: { review: ReviewRow }) {
     }
   }
 
-  function buildFormData(action: string) {
+  function buildFormData(_actionKey: string) {
     const fd = new FormData();
     fd.append("reviewId", review.id.toString());
     return fd;

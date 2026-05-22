@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { imageUrl } from "@/lib/utils";
 
@@ -44,13 +45,14 @@ export function ProductGallery({ images }: { images: Image[] }) {
         </button>
       ) : null}
 
-      <div className="prod-gallery__main">
+      <div className="prod-gallery__main" style={{ position: "relative" }}>
         {currentUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={currentUrl}
             alt={`Ảnh ${active + 1}`}
             className="prod-gallery__main-img"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
         ) : null}
         {imgs.length > 1 && (
@@ -83,10 +85,10 @@ export function ProductGallery({ images }: { images: Image[] }) {
                 onClick={() => setActive(i)}
                 aria-label={`Xem ảnh ${i + 1}`}
                 role="listitem"
+                style={{ position: "relative" }}
               >
                 {url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={url} alt="" />
+                  <Image src={url} alt="" fill sizes="80px" />
                 ) : null}
               </button>
             );

@@ -1,15 +1,13 @@
 "use client";
 
-import { useActionState, useState, useEffect } from "react";
+import { useActionState, useState, useEffect, useMemo } from "react";
 import { ShoppingBag, Heart } from "lucide-react";
 import {
   addToCartAction,
-  addToWishlistAction,
   toggleWishlistAction,
   type CommerceActionResult,
 } from "@/app/actions/commerce";
 import { useToast } from "@/components/toast-provider";
-import { formatCurrency } from "@/lib/utils";
 
 type ProductDetailActionsProps = {
   productId: bigint;
@@ -89,15 +87,6 @@ function buildOptionGroups(
       sizeMap.get(sizeVal)!.add(v.id);
     }
   }
-
-  const sortSizes = (a: string, b: string) => {
-    const na = Number(a);
-    const nb = Number(b);
-    if (!isNaN(na) && !isNaN(nb) && Number.isInteger(na) && Number.isInteger(nb)) {
-      return na - nb;
-    }
-    return a.localeCompare(b);
-  };
 
   const groups: OptionGroup[] = [];
 
@@ -216,16 +205,9 @@ function QuantityStepper({ name }: { name: string }) {
   );
 }
 
-const COLOR_HEX: Record<string, string> = {
-  Đen: "#171717", Trắng: "#f5f5f5", Xám: "#9ca3af",
-  Đỏ: "#dc2626", "Xanh navy": "#1e3a5f", "Xanh dương": "#2563eb",
-  "Xanh lá": "#16a34a", Vàng: "#ca8a04", Cam: "#ea580c",
-  Hồng: "#db2777", Tím: "#7c3aed", Beige: "#d4b896", Nâu: "#78350f",
-};
-
 export function ProductDetailActions({
   productId,
-  productName,
+  productName: _productName,
   variants,
   metaColors,
   metaSizes,
@@ -241,21 +223,12 @@ export function ProductDetailActions({
     groups.find((g) => g.label === "Kích cỡ")?.options[0]?.value ?? "",
   );
 
-  const [activeVariantId, setActiveVariantId] = useState<bigint | null>(() =>
-    findVariantId(variants, selectedColor, selectedSize),
+  const activeVariantId = useMemo(
+    () => findVariantId(variants, selectedColor, selectedSize),
+    [variants, selectedColor, selectedSize],
   );
-  const [activePrice, setActivePrice] = useState<bigint | null>(null);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [wishlistToggling, setWishlistToggling] = useState(false);
-
-  useEffect(() => {
-    const vid = findVariantId(variants, selectedColor, selectedSize);
-    setActiveVariantId(vid);
-    if (vid) {
-      const v = variants.find((x) => x.id === vid);
-      setActivePrice(v?.price ?? null);
-    }
-  }, [selectedColor, selectedSize, variants]);
 
   const { success: toastSuccess, error: toastError } = useToast();
 
@@ -281,12 +254,11 @@ export function ProductDetailActions({
     null,
   );
 
-  if (cartState?.ok && cartState.redirectTo) {
-    window.location.href = cartState.redirectTo;
-  }
-
-  const currentPrice = activePrice ?? variants[0]?.price ?? 0n;
-  const displayPrice = formatCurrency(currentPrice);
+  useEffect(() => {
+    if (cartState?.ok && cartState.redirectTo) {
+      window.location.href = cartState.redirectTo;
+    }
+  }, [cartState]);
 
   const needsSelection = hasGroups && (!selectedColor || !selectedSize);
 

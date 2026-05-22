@@ -1,6 +1,8 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
+
+export const metadata = { title: "Danh mục — Admin | Lumi Beauty" };
 export default async function AdminCategoriesPage() {
   const categories = await prisma.category.findMany({
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],

@@ -1,5 +1,6 @@
 const DEFAULT_DEV_BASE_URL = "http://localhost:3000";
-const DEFAULT_DEV_DATABASE_URL = "postgresql://postgres:211004@127.0.0.1:5432/lumi_beauty";
+// DATABASE_URL must always be set via .env or .env.local — no hardcoded credentials here.
+// Example for local dev: postgresql://postgres:<password>@127.0.0.1:5432/lumi_beauty
 
 function readEnv(name: string) {
   const value = process.env[name]?.trim();
@@ -14,14 +15,11 @@ export function getDatabaseUrl() {
   const configuredUrl = readEnv("DATABASE_URL");
   if (configuredUrl) return configuredUrl;
 
-  if (process.env.NODE_ENV !== "production") {
-    return DEFAULT_DEV_DATABASE_URL;
-  }
-
   throw new Error(
     buildMissingEnvMessage(
       "DATABASE_URL",
-      "Set it in Railway Variables using the PostgreSQL connection string.",
+      "Set it in .env (local) or Railway Variables (production). " +
+      "Example: postgresql://postgres:<password>@127.0.0.1:5432/lumi_beauty",
     ),
   );
 }

@@ -1,8 +1,10 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { formatCompactDate } from "@/lib/utils";
 
+
+export const metadata = { title: "Banners — Admin | Lumi Beauty" };
 export default async function AdminBannersPage() {
   const banners = await prisma.banner.findMany({
     orderBy: [{ sortOrder: "asc" }, { id: "asc" }],

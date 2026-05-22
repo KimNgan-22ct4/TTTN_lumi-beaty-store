@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { Clock, CheckCircle, XCircle } from "lucide-react";
 import { AdminReviewList } from "@/components/admin-review-list";
 
@@ -12,6 +12,8 @@ async function getReviews() {
   });
 }
 
+
+export const metadata = { title: "Đánh giá — Admin | Lumi Beauty" };
 export default async function AdminReviewsPage() {
   const reviews = await getReviews();
   const pending = reviews.filter((r) => r.status === "pending");

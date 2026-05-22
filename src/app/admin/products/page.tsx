@@ -1,7 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { AdminProductListClient } from "@/components/admin-product-list-client";
 
+
+export const metadata = { title: "Sản phẩm — Admin | Lumi Beauty" };
 export default async function AdminProductsPage() {
   const [products, categories] = await Promise.all([
     prisma.product.findMany({

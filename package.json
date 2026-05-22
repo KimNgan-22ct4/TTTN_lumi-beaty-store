@@ -5,11 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "npx prisma generate && next build",
-    "db:prepare:production": "node scripts/prepare-production-db.mjs",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "railway:release": "npm run db:prepare:production && npm run db:seed",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "type-check": "tsc --noEmit",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "db:migrate": "npx prisma migrate deploy",
+    "db:generate": "npx prisma generate",
+    "db:studio": "npx prisma studio",
+    "db:prepare:production": "node scripts/prepare-production-db.mjs",
+    "railway:release": "npm run db:prepare:production"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.6.0",

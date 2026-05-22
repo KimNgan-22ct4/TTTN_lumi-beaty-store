@@ -1,6 +1,8 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { formatCompactDate } from "@/lib/utils";
 
+
+export const metadata = { title: "Khách hàng — Admin | Lumi Beauty" };
 export default async function AdminCustomersPage() {
   const users = await prisma.user.findMany({
     where: { role: "customer" },

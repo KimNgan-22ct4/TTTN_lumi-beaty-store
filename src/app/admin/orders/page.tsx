@@ -1,6 +1,8 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { AdminOrderTable } from "@/components/admin-order-table";
 
+
+export const metadata = { title: "Đơn hàng — Admin | Lumi Beauty" };
 export default async function AdminOrdersPage() {
   const orders = await prisma.order.findMany({
     orderBy: { placedAt: "desc" },

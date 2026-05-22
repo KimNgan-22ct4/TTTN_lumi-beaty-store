@@ -1,7 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatCompactDate, formatCurrency } from "@/lib/utils";
 
+
+export const metadata = { title: "Mã giảm giá — Admin | Lumi Beauty" };
 export default async function AdminCouponsPage() {
   const coupons = await prisma.coupon.findMany({
     orderBy: { id: "desc" },

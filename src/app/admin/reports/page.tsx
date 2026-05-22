@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import ReportsDashboard from "./reports-dashboard";
 
@@ -14,6 +14,8 @@ function pct(a: number, b: number): number {
   return Math.round((a / b) * 100 * 10) / 10;
 }
 
+
+export const metadata = { title: "Báo cáo — Admin | Lumi Beauty" };
 export default async function AdminReportsPage() {
   await requireAdmin();
 

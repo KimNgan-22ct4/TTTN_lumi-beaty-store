@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 
+
+export const metadata = { title: "Cài đặt — Admin | Lumi Beauty" };
 export default async function AdminSettingsPage() {
   const settings = await prisma.setting.findMany({
     orderBy: { id: "asc" },

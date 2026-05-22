@@ -29,6 +29,45 @@ export const metadata: Metadata = {
   },
   description:
     "Lumi Beauty — Khám phá bộ sưu tập mỹ phẩm cao cấp: Skincare, Makeup, Serum, Cleanser, Nước hoa. Tỏa sáng mỗi ngày.",
+  keywords: ["mỹ phẩm", "skincare", "makeup", "serum", "nước hoa", "Lumi Beauty", "mỹ phẩm cao cấp"],
+  authors: [{ name: "Lumi Beauty", url: "https://lumibeauty.vn" }],
+  creator: "Lumi Beauty",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"),
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "Lumi Beauty",
+    title: "Lumi Beauty — Mỹ phẩm cao cấp cho phụ nữ",
+    description: "Khám phá bộ sưu tập mỹ phẩm cao cấp: Skincare, Makeup, Serum, Cleanser, Nước hoa. Tỏa sáng mỗi ngày.",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Lumi Beauty — Tỏa sáng mỗi ngày",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lumi Beauty — Mỹ phẩm cao cấp cho phụ nữ",
+    description: "Khám phá bộ sưu tập mỹ phẩm cao cấp. Tỏa sáng mỗi ngày.",
+    images: ["/images/og-image.png"],
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/images/apple-touch-icon.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
 };
 
 const extensionAttributeSanitizer = `

@@ -66,8 +66,8 @@ export default async function AdminReportsPage() {
     await prisma.$queryRaw`
     SELECT
       DATE(placed_at) AS day,
-      CAST(SUM(grand_total) AS UNSIGNED) AS revenue,
-      COUNT(*) AS orders
+      CAST(SUM(grand_total) AS BIGINT) AS revenue,
+      CAST(COUNT(*) AS BIGINT) AS orders
     FROM orders
     WHERE placed_at >= ${d30.from}
       AND placed_at <= ${d30.to}
@@ -82,8 +82,8 @@ export default async function AdminReportsPage() {
     await prisma.$queryRaw`
     SELECT
       DATE(placed_at) AS day,
-      CAST(SUM(grand_total) AS UNSIGNED) AS revenue,
-      COUNT(*) AS orders
+      CAST(SUM(grand_total) AS BIGINT) AS revenue,
+      CAST(COUNT(*) AS BIGINT) AS orders
     FROM orders
     WHERE placed_at >= ${d7.from}
       AND placed_at <= ${d7.to}
@@ -98,10 +98,10 @@ export default async function AdminReportsPage() {
     Array<{ productName: string; qty: bigint; revenue: bigint; productId: bigint | null }>
   >`
     SELECT
-      oi.product_name AS productName,
-      oi.product_id AS productId,
-      CAST(SUM(oi.quantity) AS UNSIGNED) AS qty,
-      CAST(SUM(oi.line_total) AS UNSIGNED) AS revenue
+      oi.product_name AS "productName",
+      oi.product_id AS "productId",
+      CAST(SUM(oi.quantity) AS BIGINT) AS qty,
+      CAST(SUM(oi.line_total) AS BIGINT) AS revenue
     FROM order_items oi
     INNER JOIN orders o ON o.id = oi.order_id
     WHERE o.placed_at >= ${d90.from}
@@ -116,9 +116,9 @@ export default async function AdminReportsPage() {
     Array<{ categoryName: string; qty: bigint; revenue: bigint }>
   >`
     SELECT
-      COALESCE(pcat.name, 'Khác') AS categoryName,
-      CAST(SUM(oi.quantity) AS UNSIGNED) AS qty,
-      CAST(SUM(oi.line_total) AS UNSIGNED) AS revenue
+      COALESCE(pcat.name, 'Khác') AS "categoryName",
+      CAST(SUM(oi.quantity) AS BIGINT) AS qty,
+      CAST(SUM(oi.line_total) AS BIGINT) AS revenue
     FROM order_items oi
     INNER JOIN orders o ON o.id = oi.order_id
     LEFT JOIN products p ON p.name = oi.product_name
@@ -156,16 +156,16 @@ export default async function AdminReportsPage() {
     Array<{ customerName: string; email: string; orderCount: bigint; totalSpend: bigint }>
   >`
     SELECT
-      u.name AS customerName,
+      u.name AS "customerName",
       u.email AS email,
-      CAST(COUNT(o.id) AS UNSIGNED) AS orderCount,
-      CAST(COALESCE(SUM(o.grand_total), 0) AS UNSIGNED) AS totalSpend
+      CAST(COUNT(o.id) AS BIGINT) AS "orderCount",
+      CAST(COALESCE(SUM(o.grand_total), 0) AS BIGINT) AS "totalSpend"
     FROM users u
     INNER JOIN orders o ON o.user_id = u.id
     WHERE u.role = 'customer'
       AND o.status NOT IN ('cancelled', 'failed')
     GROUP BY u.id, u.name, u.email
-    ORDER BY totalSpend DESC
+    ORDER BY "totalSpend" DESC
     LIMIT 8
   `;
 
@@ -175,8 +175,8 @@ export default async function AdminReportsPage() {
   >`
     SELECT
       COALESCE(payment_method, 'COD') AS method,
-      CAST(COUNT(*) AS UNSIGNED) AS count,
-      CAST(SUM(grand_total) AS UNSIGNED) AS total
+      CAST(COUNT(*) AS BIGINT) AS count,
+      CAST(SUM(grand_total) AS BIGINT) AS total
     FROM orders
     WHERE placed_at >= ${d30.from}
       AND status NOT IN ('cancelled', 'failed')
@@ -191,29 +191,29 @@ export default async function AdminReportsPage() {
     SELECT
       o.coupon_code AS code,
       COALESCE(c.name, o.coupon_code) AS name,
-      CAST(COUNT(*) AS UNSIGNED) AS usedCount,
-      CAST(COALESCE(SUM(o.discount_total), 0) AS UNSIGNED) AS totalDiscount
+      CAST(COUNT(*) AS BIGINT) AS "usedCount",
+      CAST(COALESCE(SUM(o.discount_total), 0) AS BIGINT) AS "totalDiscount"
     FROM orders o
     LEFT JOIN coupons c ON c.code = o.coupon_code
     WHERE o.coupon_code IS NOT NULL
       AND o.coupon_code != ''
       AND o.status NOT IN ('cancelled', 'failed')
     GROUP BY o.coupon_code, c.name
-    ORDER BY usedCount DESC
+    ORDER BY "usedCount" DESC
     LIMIT 6
   `;
 
-  // Geographic — extract city from shipping_address JSON
+  // Geographic — extract city from shipping_address JSON (PostgreSQL syntax)
   const geoOrders = await prisma.$queryRaw<
     Array<{ city: string; count: bigint; total: bigint }>
   >`
     SELECT
-      COALESCE(JSON_UNQUOTE(JSON_EXTRACT(shipping_address, '$.city')), 'Chưa xác định') AS city,
-      CAST(COUNT(*) AS UNSIGNED) AS count,
-      CAST(SUM(grand_total) AS UNSIGNED) AS total
+      COALESCE(shipping_address->>'city', 'Chưa xác định') AS city,
+      CAST(COUNT(*) AS BIGINT) AS count,
+      CAST(SUM(grand_total) AS BIGINT) AS total
     FROM orders
     WHERE status NOT IN ('cancelled', 'failed')
-    GROUP BY city
+    GROUP BY shipping_address->>'city'
     ORDER BY count DESC
     LIMIT 10
   `;

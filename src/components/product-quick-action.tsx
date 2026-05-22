@@ -97,12 +97,18 @@ export function ProductAddToWishlist({
 
   const cookieKey: WishlistCookieKey = `wl_${productId}_${variantId ?? "novariant"}`;
 
-  // Start from cookie so SSR/hydration match
-  const [inWishlist, setInWishlist] = useState<boolean>(() =>
-    initialInWishlist !== undefined
-      ? initialInWishlist
-      : readWlCookie(cookieKey),
+  // Server renders with initialInWishlist ?? false (never reads document.cookie on server).
+  // After hydration, a one-time effect updates from cookie when no server state was provided.
+  const [inWishlist, setInWishlist] = useState<boolean>(
+    initialInWishlist ?? false,
   );
+
+  useEffect(() => {
+    if (initialInWishlist === undefined) {
+      setInWishlist(readWlCookie(cookieKey));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Track pending state so the user can see the toggle is happening
   const [pending, setPending] = useState(false);

@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         hostname: "localhost",
       },
       {
+        // Render.com deployed app uploads
+        protocol: "https",
+        hostname: "**.onrender.com",
+      },
+      {
         // Support any hostname for uploads
         protocol: "https",
         hostname: "**",

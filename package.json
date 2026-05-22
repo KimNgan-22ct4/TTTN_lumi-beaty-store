@@ -14,7 +14,8 @@
     "db:generate": "npx prisma generate",
     "db:studio": "npx prisma studio",
     "db:prepare:production": "node scripts/prepare-production-db.mjs",
-    "railway:release": "npm run db:prepare:production"
+    "railway:release": "npm run db:prepare:production",
+    "render:build": "npm ci --ignore-scripts && npx prisma generate && npx prisma migrate deploy && next build"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.6.0",

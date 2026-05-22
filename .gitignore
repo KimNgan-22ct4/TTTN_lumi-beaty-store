@@ -23,12 +23,21 @@
 # misc
 .DS_Store
 *.pem
+*.tgz
+*.tar.gz
+*.zip
 
-# debug
+# debug / editor logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.codex-*.log
+*.log
+
+# uploaded files (tracked via database, not git)
+/public/uploads/*
+!/public/uploads/.gitkeep
 
 # env files (can opt-in for committing if needed)
 .env*

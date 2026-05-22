@@ -1,8 +1,0 @@
-⨯ Another next dev server is already running.
-
-- Local:        http://localhost:3000
-- PID:          18196
-- Dir:          C:\xampp1\htdocs\store-rebuild-react
-- Log:          .next\dev\logs\next-development.log
-
-Run taskkill /PID 18196 /F to stop it.

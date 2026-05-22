@@ -132,6 +132,39 @@ npm run lint         # Lint code
 
 ---
 
+## 📁 Cấu trúc thư mục
+
+```
+lumi-beauty/
+├── docs/                   # Tài liệu kỹ thuật
+│   ├── BUGS.md             # Bug tracker
+│   └── QA_REPORT.md        # Báo cáo QA
+├── prisma/                 # Database schema & migrations
+│   ├── schema.prisma
+│   ├── seed.ts
+│   └── migrations/
+├── public/                 # Static assets
+│   ├── images/             # Ảnh tĩnh của website
+│   ├── uploads/            # Ảnh do admin upload (gitignored)
+│   └── lumi-beauty-logo.svg
+├── scripts/                # Deployment scripts
+│   └── prepare-production-db.mjs
+├── src/
+│   ├── app/                # Next.js App Router
+│   │   ├── (store)/        # Store-facing pages
+│   │   ├── actions/        # Server Actions
+│   │   ├── admin/          # Admin panel pages
+│   │   └── api/            # API routes
+│   ├── components/         # Shared React components
+│   └── lib/                # Utilities, Prisma, auth, email
+├── Dockerfile
+├── railway.json
+├── env.example
+└── README.md
+```
+
+---
+
 ## 🚂 Railway deployment
 
 Set these Railway Variables on the web service:

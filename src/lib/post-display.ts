@@ -3,22 +3,22 @@ import type { Post, User } from "@prisma/client";
 export type PostWithAuthor = Post & { author: User | null };
 
 const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1593079831268-3381b0db4a43?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=82",
+  "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=82",
+  "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82",
+  "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=82",
+  "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1200&q=82",
+  "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=82",
 ];
 
 const DEFAULT_TAGS_POOL = [
-  ["Trending", "Training"],
-  ["Yoga", "Sống khỏe"],
-  ["Chạy bộ"],
-  ["Performance"],
-  ["Sneaker", "Street"],
+  ["Skincare", "Tips làm đẹp"],
+  ["K-Beauty", "Serum"],
+  ["Makeup", "Tutorial"],
+  ["Chăm sóc da"],
+  ["Trending Beauty"],
 ];
 
-const DEFAULT_CATEGORIES = ["Sống khỏe", "Training", "Performance", "Tin thể thao"];
+const DEFAULT_CATEGORIES = ["Skincare", "Makeup", "Chăm sóc da", "Beauty Tips"];
 
 function readMetaString(meta: unknown, key: string): string | null {
   if (!meta || typeof meta !== "object") return null;
@@ -55,7 +55,7 @@ export function getStoryCardDisplay(post: Post & { author?: User | null | null }
   const views = 120 + (idNum % 920);
   const comments = 2 + (idNum % 38);
 
-  const authorName = post.author?.name?.trim() || "Nike Editorial";
+  const authorName = post.author?.name?.trim() || "Lumi Beauty Editorial";
 
   return {
     image,
@@ -67,7 +67,7 @@ export function getStoryCardDisplay(post: Post & { author?: User | null | null }
   };
 }
 
-const CHUYEN_SLUGS = ["song-khoe", "training", "chay", "bong-ro", "phu-kien"] as const;
+const CHUYEN_SLUGS = ["skincare", "makeup", "serum", "sunscreen", "fragrance"] as const;
 
 /** Slug chuyên mục ổn định theo bài (meta.categorySlug hoặc hash id) — dùng lọc sidebar */
 export function postChuyenSlug(post: PostWithAuthor): string {
@@ -77,22 +77,22 @@ export function postChuyenSlug(post: PostWithAuthor): string {
 }
 
 export const STORY_SIDEBAR_CATEGORIES = [
-  { label: "Tất cả tin", href: "/stories" },
-  { label: "Sống khỏe", href: "/stories?chuyen-muc=song-khoe" },
-  { label: "Training", href: "/stories?chuyen-muc=training" },
-  { label: "Chạy & đi bộ", href: "/stories?chuyen-muc=chay" },
-  { label: "Bóng rổ", href: "/stories?chuyen-muc=bong-ro" },
-  { label: "Phụ kiện", href: "/stories?chuyen-muc=phu-kien" },
+  { label: "Tất cả bài", href: "/stories" },
+  { label: "Skincare", href: "/stories?chuyen-muc=skincare" },
+  { label: "Makeup", href: "/stories?chuyen-muc=makeup" },
+  { label: "Serum & Essence", href: "/stories?chuyen-muc=serum" },
+  { label: "Chống nắng", href: "/stories?chuyen-muc=sunscreen" },
+  { label: "Nước hoa", href: "/stories?chuyen-muc=fragrance" },
 ];
 
 export const STORY_POPULAR_TAGS = [
-  "Nike",
-  "Just Do It",
-  "Running",
-  "Training",
-  "Air Max",
-  "Basketball",
-  "Yoga",
-  "Streetwear",
-  "Marathon",
+  "Skincare",
+  "K-Beauty",
+  "Serum",
+  "Foundation",
+  "Nước hoa",
+  "SPF 50+",
+  "Chống lão hóa",
+  "Dưỡng ẩm",
+  "Trang điểm nhẹ",
 ];

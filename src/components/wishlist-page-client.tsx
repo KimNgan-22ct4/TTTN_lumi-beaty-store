@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import Link from "next/link";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import {
@@ -37,12 +37,17 @@ function WishlistItemCard({ item }: { item: WishlistItemData }) {
     null,
   );
 
-  if (moveState?.ok && moveState.redirectTo) {
-    window.location.href = moveState.redirectTo;
-  }
-  if (removeState?.ok && removeState.redirectTo) {
-    window.location.href = removeState.redirectTo;
-  }
+  useEffect(() => {
+    if (moveState?.ok && moveState.redirectTo) {
+      window.location.href = moveState.redirectTo;
+    }
+  }, [moveState]);
+
+  useEffect(() => {
+    if (removeState?.ok && removeState.redirectTo) {
+      window.location.href = removeState.redirectTo;
+    }
+  }, [removeState]);
 
   const image = imageUrl(item.product.images[0]?.path);
   const variantId = item.variant?.id ?? item.product.variants[0]?.id;

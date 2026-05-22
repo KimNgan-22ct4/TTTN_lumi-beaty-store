@@ -5,7 +5,7 @@
  * TO SWAP: set EMAIL_PROVIDER=resend or EMAIL_PROVIDER=smtp in .env.local
  *
  * Required env vars (optional for now, required when a real transport is wired):
- *   EMAIL_FROM        — "Nike Store <noreply@example.com>"
+ *   EMAIL_FROM        — "Lumi Beauty <noreply@lumibeauty.vn>"
  *   EMAIL_PROVIDER   — "log" (default) | "resend" | "smtp"
  *   RESEND_API_KEY    — Resend API key (when provider=resend)
  *   SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS (when provider=smtp)
@@ -93,11 +93,11 @@ function css() {
 }
 
 function hdr(): string {
-  return `<div style="background:#111;color:#fff;padding:32px;text-align:center;font-size:24px;font-weight:700">NIKE PERFORMANCE STORE</div>`;
+  return `<div style="background:#111;color:#fff;padding:32px;text-align:center"><div style="font-size:26px;font-weight:700;letter-spacing:0.05em">LUMI BEAUTY</div><div style="font-size:12px;color:#b8860b;letter-spacing:0.25em;margin-top:4px">TỎA SÁNG MỖI NGÀY</div></div>`;
 }
 
 function ftr(): string {
-  return `<div style="background:#f9f9f9;padding:24px 32px;font-size:12px;color:#999;text-align:center">© ${new Date().getFullYear()} Nike Performance Store · Không phản hồi email này.</div>`;
+  return `<div style="background:#f9f9f9;padding:24px 32px;font-size:12px;color:#999;text-align:center">© ${new Date().getFullYear()} Lumi Beauty · Không phản hồi email này.</div>`;
 }
 
 function statusLabel(s: string): string {
@@ -133,15 +133,15 @@ type OData = {
 
 /** Password reset */
 export function buildResetPasswordEmail(resetUrl: string): { html: string; text: string } {
-  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đặt lại mật khẩu</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Yêu cầu đặt lại mật khẩu</h2><p>Xin chào,</p><p>Chúng tôi đã nhận yêu cầu đặt lại mật khẩu cho tài khoản Nike Store của bạn.</p><p>Nhấn nút bên dưới để đặt lại mật khẩu mới. Liên kết có hiệu lực trong <strong>1 giờ</strong>.</p><p style="text-align:center"><a href="${resetUrl}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 32px;border-radius:4px;font-weight:700;margin:16px 0">Đặt lại mật khẩu</a></p><p style="color:#888;font-size:13px">Nếu bạn không yêu cầu đặt lại mật khẩu, vui lòng bỏ qua email này. Tài khoản của bạn vẫn an toàn.</p></div>${ftr()}</div></body></html>`;
-  const text = `Nike Store — Yêu cầu đặt lại mật khẩu\n\nNhấn liên kết sau để đặt lại mật khẩu:\n${resetUrl}\n\nLiên kết có hiệu lực trong 1 giờ.\n\nNếu bạn không yêu cầu, vui lòng bỏ qua email này.`;
+  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đặt lại mật khẩu</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Yêu cầu đặt lại mật khẩu</h2><p>Xin chào,</p><p>Chúng tôi đã nhận yêu cầu đặt lại mật khẩu cho tài khoản Lumi Beauty của bạn.</p><p>Nhấn nút bên dưới để đặt lại mật khẩu mới. Liên kết có hiệu lực trong <strong>1 giờ</strong>.</p><p style="text-align:center"><a href="${resetUrl}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 32px;border-radius:4px;font-weight:700;margin:16px 0">Đặt lại mật khẩu</a></p><p style="color:#888;font-size:13px">Nếu bạn không yêu cầu đặt lại mật khẩu, vui lòng bỏ qua email này. Tài khoản của bạn vẫn an toàn.</p></div>${ftr()}</div></body></html>`;
+  const text = `Lumi Beauty — Yêu cầu đặt lại mật khẩu\n\nNhấn liên kết sau để đặt lại mật khẩu:\n${resetUrl}\n\nLiên kết có hiệu lực trong 1 giờ.\n\nNếu bạn không yêu cầu, vui lòng bỏ qua email này.`;
   return { html, text };
 }
 
 /** Email verification */
 export function buildEmailVerificationEmail(verifyUrl: string): { html: string; text: string } {
-  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Xác minh email</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Xác minh địa chỉ email</h2><p>Xin chào,</p><p>Cảm ơn bạn đã đăng ký Nike Performance Store!</p><p>Nhấn nút bên dưới để xác minh địa chỉ email. Liên kết có hiệu lực trong <strong>7 ngày</strong>.</p><p style="text-align:center"><a href="${verifyUrl}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 32px;border-radius:4px;font-weight:700;margin:16px 0">Xác minh email</a></p><p style="color:#888;font-size:13px">Nếu bạn không đăng ký tài khoản, vui lòng bỏ qua email này.</p></div>${ftr()}</div></body></html>`;
-  const text = `Nike Store — Xác minh địa chỉ email\n\nNhấn liên kết sau để xác minh email:\n${verifyUrl}\n\nLiên kết có hiệu lực trong 7 ngày.`;
+  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Xác minh email</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Xác minh địa chỉ email</h2><p>Xin chào,</p><p>Cảm ơn bạn đã đăng ký tài khoản tại Lumi Beauty!</p><p>Nhấn nút bên dưới để xác minh địa chỉ email. Liên kết có hiệu lực trong <strong>7 ngày</strong>.</p><p style="text-align:center"><a href="${verifyUrl}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 32px;border-radius:4px;font-weight:700;margin:16px 0">Xác minh email</a></p><p style="color:#888;font-size:13px">Nếu bạn không đăng ký tài khoản, vui lòng bỏ qua email này.</p></div>${ftr()}</div></body></html>`;
+  const text = `Lumi Beauty — Xác minh địa chỉ email\n\nNhấn liên kết sau để xác minh email:\n${verifyUrl}\n\nLiên kết có hiệu lực trong 7 ngày.`;
   return { html, text };
 }
 
@@ -157,9 +157,9 @@ export function buildOrderConfirmationEmail(d: OData): { html: string; text: str
     d.discountTotal && d.discountTotal !== "0"
       ? `<tr><td colspan="2" style="text-align:right;color:#dc2626">Giảm giá:</td><td style="text-align:right;color:#dc2626">−${d.discountTotal}</td></tr>`
       : "";
-  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đơn hàng #${d.orderNumber}</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Đơn hàng #${d.orderNumber}</h2><p>Xin chào ${d.name},</p><p>Cảm ơn bạn đã đặt hàng tại Nike Performance Store!</p><p>Trạng thái: ${statusBadge(d.status)}</p><table class="tbl"><thead><tr><th>Sản phẩm</th><th style="text-align:center">SL</th><th style="text-align:right">Giá</th></tr></thead><tbody>${rows}</tbody></table><table style="width:100%;margin-top:8px"><tr><td style="text-align:right;font-size:14px">Tạm tính:</td><td style="text-align:right">${d.subTotal}</td></tr>${discRow}<tr><td style="text-align:right;font-size:14px">Vận chuyển:</td><td style="text-align:right">${d.shippingTotal}</td></tr><tr><td style="text-align:right;font-weight:700">Tổng cộng:</td><td style="text-align:right;font-weight:700">${d.grandTotal}</td></tr></table><p><strong>Thanh toán:</strong> ${d.paymentMethodLabel}</p><p><strong>Địa chỉ giao hàng:</strong><br/>${d.address}</p><p>Đơn hàng sẽ được giao trong <strong>2–5 ngày làm việc</strong>.</p>${d.accountUrl ? `<p><a href="${d.accountUrl}">Xem đơn hàng trên website</a></p>` : ""}</div>${ftr()}</div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đơn hàng #${d.orderNumber}</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Đơn hàng #${d.orderNumber}</h2><p>Xin chào ${d.name},</p><p>Cảm ơn bạn đã đặt hàng tại Lumi Beauty!</p><p>Trạng thái: ${statusBadge(d.status)}</p><table class="tbl"><thead><tr><th>Sản phẩm</th><th style="text-align:center">SL</th><th style="text-align:right">Giá</th></tr></thead><tbody>${rows}</tbody></table><table style="width:100%;margin-top:8px"><tr><td style="text-align:right;font-size:14px">Tạm tính:</td><td style="text-align:right">${d.subTotal}</td></tr>${discRow}<tr><td style="text-align:right;font-size:14px">Vận chuyển:</td><td style="text-align:right">${d.shippingTotal}</td></tr><tr><td style="text-align:right;font-weight:700">Tổng cộng:</td><td style="text-align:right;font-weight:700">${d.grandTotal}</td></tr></table><p><strong>Thanh toán:</strong> ${d.paymentMethodLabel}</p><p><strong>Địa chỉ giao hàng:</strong><br/>${d.address}</p><p>Đơn hàng sẽ được giao trong <strong>2–5 ngày làm việc</strong>.</p>${d.accountUrl ? `<p><a href="${d.accountUrl}">Xem đơn hàng trên website</a></p>` : ""}</div>${ftr()}</div></body></html>`;
   const text = [
-    `Nike Performance Store — Đơn hàng #${d.orderNumber}`,
+    `Lumi Beauty — Đơn hàng #${d.orderNumber}`,
     "",
     `Xin chào ${d.name},`,
     "",
@@ -176,7 +176,7 @@ export function buildOrderConfirmationEmail(d: OData): { html: string; text: str
     `Thanh toán: ${d.paymentMethodLabel}`,
     `Địa chỉ giao hàng: ${d.address}`,
     "",
-    "© Nike Performance Store",
+    "© Lumi Beauty",
   ]
     .filter(Boolean)
     .join("\n");
@@ -195,13 +195,13 @@ export function buildOrderCancelledEmail(d: OData): { html: string; text: string
       ? "\nNếu đã thanh toán trước, chúng tôi sẽ hoàn tiền trong 7–14 ngày.\n"
       : "";
   const text = [
-    `Nike Performance Store — Đơn hàng #${d.orderNumber} đã bị hủy`,
+    `Lumi Beauty — Đơn hàng #${d.orderNumber} đã bị hủy`,
     "",
     `Xin chào ${d.name},`,
     "",
     `Đơn hàng #${d.orderNumber} đã được hủy.${refundText}`,
     "",
-    "© Nike Performance Store",
+    "© Lumi Beauty",
   ]
     .filter(Boolean)
     .join("\n");
@@ -220,10 +220,10 @@ export function buildOrderStatusUpdateEmail(d: {
   accountUrl?: string;
 }): { html: string; text: string } {
   const shipped = d.newStatus === "shipped" ? "<p>Đơn đã được giao cho đơn vị vận chuyển. Bạn sẽ nhận mã tracking trong email tiếp theo.</p>" : "";
-  const delivered = d.newStatus === "delivered" ? "<p>Cảm ơn bạn đã mua sắm tại Nike Performance Store!</p>" : "";
+  const delivered = d.newStatus === "delivered" ? "<p>Cảm ơn bạn đã mua sắm tại Lumi Beauty! Chúc bạn tỏa sáng mỗi ngày 🌸</p>" : "";
   const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đơn hàng #${d.orderNumber} — Cập nhật trạng thái</title><style>${css()}</style></head><body><div class="wrap">${hdr()}<div class="body"><h2>Cập nhật đơn hàng #${d.orderNumber}</h2><p>Xin chào ${d.name},</p><p>Trạng thái đơn hàng <strong>#${d.orderNumber}</strong> đã thay đổi:</p><p>Trước: ${statusBadge(d.oldStatus)}<br/>Hiện tại: ${statusBadge(d.newStatus)}</p><p>Thanh toán: ${d.paymentMethodLabel} · Tổng: <strong>${d.grandTotal}</strong></p>${shipped}${delivered}${d.accountUrl ? `<p><a href="${d.accountUrl}">Xem chi tiết đơn hàng</a></p>` : ""}</div>${ftr()}</div></body></html>`;
   const text = [
-    `Nike Performance Store — Cập nhật đơn hàng #${d.orderNumber}`,
+    `Lumi Beauty — Cập nhật đơn hàng #${d.orderNumber}`,
     "",
     `Xin chào ${d.name},`,
     "",
@@ -236,7 +236,7 @@ export function buildOrderStatusUpdateEmail(d: {
     shipped ? "\nĐơn đã giao cho đơn vị vận chuyển." : "",
     delivered ? "\nCảm ơn bạn đã mua sắm!" : "",
     "",
-    "© Nike Performance Store",
+    "© Lumi Beauty",
   ]
     .filter(Boolean)
     .join("\n");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import Link from "next/link";
 import {
   updateCartItemAction,
@@ -36,13 +36,17 @@ export function CartItemRow({ item }: { item: CartItemData }) {
     null,
   );
 
-  if (removeState?.ok && removeState.redirectTo) {
-    window.location.href = removeState.redirectTo;
-  }
+  useEffect(() => {
+    if (removeState?.ok && removeState.redirectTo) {
+      window.location.href = removeState.redirectTo;
+    }
+  }, [removeState]);
 
-  if (updateState?.ok && updateState.redirectTo) {
-    window.location.href = updateState.redirectTo;
-  }
+  useEffect(() => {
+    if (updateState?.ok && updateState.redirectTo) {
+      window.location.href = updateState.redirectTo;
+    }
+  }, [updateState]);
 
   const img = imageUrl(item.product.images[0]?.path);
   const outOfStock = item.variant

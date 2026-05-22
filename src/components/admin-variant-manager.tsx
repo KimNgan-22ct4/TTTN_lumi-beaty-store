@@ -146,7 +146,7 @@ function VariantRow({
 
           <div className="variant-form-grid">
             <div className="form-field">
-              <label>Tên biến thể (VD: "Đen / 42")</label>
+              <label>Tên biến thể (VD: &quot;Đen / 42&quot;)</label>
               <input
                 type="text"
                 name="title"

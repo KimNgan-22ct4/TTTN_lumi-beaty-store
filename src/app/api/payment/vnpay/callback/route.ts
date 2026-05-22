@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getBaseUrl } from "@/lib/env";
 import { sendEmail, buildOrderConfirmationEmail } from "@/lib/email";
@@ -153,7 +153,7 @@ export async function GET(req: NextRequest) {
 
       sendEmail({
         to: order.customerEmail,
-        subject: `Nike Store — Thanh toán thành công! Đơn hàng #${order.orderNumber}`,
+        subject: `Lumi Beauty â€” Thanh toÃ¡n thÃ nh cÃ´ng! ÄÆ¡n hÃ ng #${order.orderNumber}`,
         ...buildOrderConfirmationEmail({
           orderNumber: order.orderNumber,
           name: customerName,
@@ -184,3 +184,4 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+

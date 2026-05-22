@@ -125,6 +125,41 @@ export function CheckoutForm({ user, defaultAddress, cart, paymentStatus, paymen
 
   const FREE_SHIPPING = cart.subTotal >= BigInt(SHIPPING_THRESHOLD);
 
+  // Holds form data when transitioning from info → confirm step.
+  // Avoids DOM manipulation that fails on hydration.
+  const capturedData = useRef<Record<string, string>>({});
+
+  // If order placed successfully
+  useEffect(() => {
+    if (!orderResult?.ok) return;
+    if (paymentMethod === "vnpay") {
+      // For VNPay: initiate payment redirect instead of showing inline success
+      setPaymentRedirecting(true);
+      setPaymentError(null);
+      fetch("/api/payment/vnpay/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: String(orderResult.orderId) }),
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.paymentUrl) {
+            window.location.href = data.paymentUrl;
+          } else {
+            setPaymentRedirecting(false);
+            setPaymentError(data.error ?? "Không thể khởi tạo thanh toán VNPay.");
+          }
+        })
+        .catch(() => {
+          setPaymentRedirecting(false);
+          setPaymentError("Lỗi kết nối. Vui lòng thử lại.");
+        });
+    } else {
+      setStep("success");
+      router.prefetch("/account");
+    }
+  }, [orderResult, paymentMethod, router]);
+
   // Show payment result when VNPay returns to checkout page
   if (step === "info" && paymentStatus) {
     return (
@@ -161,41 +196,6 @@ export function CheckoutForm({ user, defaultAddress, cart, paymentStatus, paymen
       </div>
     );
   }
-
-  // Holds form data when transitioning from info → confirm step.
-  // Avoids DOM manipulation that fails on hydration.
-  const capturedData = useRef<Record<string, string>>({});
-
-  // If order placed successfully
-  useEffect(() => {
-    if (!orderResult?.ok) return;
-    if (paymentMethod === "vnpay") {
-      // For VNPay: initiate payment redirect instead of showing inline success
-      setPaymentRedirecting(true);
-      setPaymentError(null);
-      fetch("/api/payment/vnpay/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId: String(orderResult.orderId) }),
-      })
-        .then((r) => r.json())
-        .then((data) => {
-          if (data.paymentUrl) {
-            window.location.href = data.paymentUrl;
-          } else {
-            setPaymentRedirecting(false);
-            setPaymentError(data.error ?? "Không thể khởi tạo thanh toán VNPay.");
-          }
-        })
-        .catch(() => {
-          setPaymentRedirecting(false);
-          setPaymentError("Lỗi kết nối. Vui lòng thử lại.");
-        });
-    } else {
-      setStep("success");
-      router.prefetch("/account");
-    }
-  }, [orderResult, paymentMethod, router]);
 
   if (step === "success" && orderResult?.ok) {
     return (

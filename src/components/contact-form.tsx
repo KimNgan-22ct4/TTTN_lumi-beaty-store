@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { contactAction, type ContactResult } from "@/app/actions/contact";
 
 export function ContactForm() {
@@ -10,11 +10,13 @@ export function ContactForm() {
   );
 
   // Successful submission — redirect
-  if (state?.ok && state.redirectTo) {
-    // Use window.location for server action redirect since router is not available here
-    if (typeof window !== "undefined") {
+  useEffect(() => {
+    if (state?.ok && state.redirectTo) {
       window.location.href = state.redirectTo;
     }
+  }, [state]);
+
+  if (state?.ok && state.redirectTo) {
     return (
       <p className="contact-page__alert contact-page__alert--ok">
         Đang chuyển hướng…

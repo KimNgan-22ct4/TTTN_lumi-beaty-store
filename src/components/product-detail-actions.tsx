@@ -64,7 +64,7 @@ function buildOptionGroups(
     const ov = v.optionValues as Record<string, unknown>;
     let colorVal = "";
     let sizeVal = "";
-    let otherEntries: Array<{ k: string; val: unknown }> = [];
+    const otherEntries: Array<{ k: string; val: unknown }> = [];
 
     for (const [k, val] of Object.entries(ov)) {
       if (!val) continue;
@@ -155,7 +155,7 @@ function findVariantId(
     const ov = v.optionValues as Record<string, unknown>;
     let colorVal = "";
     let sizeVal = "";
-    let otherEntries: Array<{ k: string; val: unknown }> = [];
+    const otherEntries: Array<{ k: string; val: unknown }> = [];
 
     for (const [k, val] of Object.entries(ov)) {
       if (!val) continue;

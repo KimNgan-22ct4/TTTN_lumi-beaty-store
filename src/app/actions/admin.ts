@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
@@ -35,7 +35,7 @@ export async function updateOrderStatusAction(
   const paymentStatus = String(formData.get("paymentStatus") ?? "").trim().toLowerCase();
   const fulfillmentStatus = String(formData.get("fulfillmentStatus") ?? "").trim().toLowerCase();
 
-  if (!orderIdRaw) return { ok: false, message: "ID đơn hàng không hợp lệ." };
+  if (!orderIdRaw) return { ok: false, message: "ID Ä‘Æ¡n hÃ ng khÃ´ng há»£p lá»‡." };
 
   const orderId = BigInt(orderIdRaw);
 
@@ -48,13 +48,13 @@ export async function updateOrderStatusAction(
     },
   });
 
-  if (!order) return { ok: false, message: "Không tìm thấy đơn hàng." };
+  if (!order) return { ok: false, message: "KhÃ´ng tÃ¬m tháº¥y Ä‘Æ¡n hÃ ng." };
 
   const oldStatus = order.status;
 
   // Validate at least one field is being updated
   if (!status && !paymentStatus && !fulfillmentStatus) {
-    return { ok: false, message: "Không có trường nào được cập nhật." };
+    return { ok: false, message: "KhÃ´ng cÃ³ trÆ°á»ng nÃ o Ä‘Æ°á»£c cáº­p nháº­t." };
   }
 
   const updateData: {
@@ -64,13 +64,13 @@ export async function updateOrderStatusAction(
   } = {};
 
   if (status && !VALID_ORDER_STATUSES.has(status)) {
-    return { ok: false, message: `Trạng thái không hợp lệ: "${status}".` };
+    return { ok: false, message: `Tráº¡ng thÃ¡i khÃ´ng há»£p lá»‡: "${status}".` };
   }
   if (paymentStatus && !VALID_PAYMENT_STATUSES.has(paymentStatus)) {
-    return { ok: false, message: `Trạng thái thanh toán không hợp lệ: "${paymentStatus}".` };
+    return { ok: false, message: `Tráº¡ng thÃ¡i thanh toÃ¡n khÃ´ng há»£p lá»‡: "${paymentStatus}".` };
   }
   if (fulfillmentStatus && !VALID_FULFILLMENT_STATUSES.has(fulfillmentStatus)) {
-    return { ok: false, message: `Trạng thái giao hàng không hợp lệ: "${fulfillmentStatus}".` };
+    return { ok: false, message: `Tráº¡ng thÃ¡i giao hÃ ng khÃ´ng há»£p lá»‡: "${fulfillmentStatus}".` };
   }
 
   if (status) updateData.status = status;
@@ -83,7 +83,7 @@ export async function updateOrderStatusAction(
       data: updateData,
     });
   } catch {
-    return { ok: false, message: "Không thể cập nhật đơn hàng. Vui lòng thử lại." };
+    return { ok: false, message: "KhÃ´ng thá»ƒ cáº­p nháº­t Ä‘Æ¡n hÃ ng. Vui lÃ²ng thá»­ láº¡i." };
   }
 
   revalidatePath("/admin/orders");
@@ -94,7 +94,7 @@ export async function updateOrderStatusAction(
     const customerName = addr ? [addr.firstName, addr.lastName].filter(Boolean).join(" ") : order.customerEmail;
     sendEmail({
       to: order.customerEmail,
-      subject: `Nike Store — Cập nhật đơn hàng #${order.orderNumber}`,
+      subject: `Lumi Beauty â€” Cáº­p nháº­t Ä‘Æ¡n hÃ ng #${order.orderNumber}`,
       ...buildOrderStatusUpdateEmail({
         orderNumber: order.orderNumber,
         name: customerName,
@@ -108,5 +108,6 @@ export async function updateOrderStatusAction(
     }).catch((err) => console.error("[updateOrderStatusAction] Email error:", err));
   }
 
-  return { ok: true, message: `Đơn hàng ${order.orderNumber} đã được cập nhật.` };
+  return { ok: true, message: `ÄÆ¡n hÃ ng ${order.orderNumber} Ä‘Ã£ Ä‘Æ°á»£c cáº­p nháº­t.` };
 }
+

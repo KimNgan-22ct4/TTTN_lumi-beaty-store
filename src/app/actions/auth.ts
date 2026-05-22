@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
@@ -24,7 +24,7 @@ export async function loginAction(formData: FormData) {
   const redirectTo = String(formData.get("redirectTo") || "");
 
   if (!email || !password) {
-    redirect(`/login?error=${encodeURIComponent("Vui lòng nhập email và mật khẩu.")}`);
+    redirect(`/login?error=${encodeURIComponent("Vui lÃ²ng nháº­p email vÃ  máº­t kháº©u.")}`);
   }
 
   // Rate limit: max 10 login attempts per email per 15 minutes
@@ -35,12 +35,12 @@ export async function loginAction(formData: FormData) {
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user || !user.isActive) {
-    redirect(`/login?error=${encodeURIComponent("Tài khoản không hợp lệ.")}`);
+    redirect(`/login?error=${encodeURIComponent("TÃ i khoáº£n khÃ´ng há»£p lá»‡.")}`);
   }
 
   const valid = await bcrypt.compare(password, user.password);
   if (!valid) {
-    redirect(`/login?error=${encodeURIComponent("Email hoặc mật khẩu chưa đúng.")}`);
+    redirect(`/login?error=${encodeURIComponent("Email hoáº·c máº­t kháº©u chÆ°a Ä‘Ãºng.")}`);
   }
 
   const guestToken = await readGuestToken();
@@ -100,7 +100,7 @@ export async function registerAction(
   // Check duplicate email
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return { ok: false, field: "email", message: "Email này đã được đăng ký. Vui lòng đăng nhập." };
+    return { ok: false, field: "email", message: "Email nÃ y Ä‘Ã£ Ä‘Æ°á»£c Ä‘Äƒng kÃ½. Vui lÃ²ng Ä‘Äƒng nháº­p." };
   }
 
   const hashed = await bcrypt.hash(password, 12);
@@ -120,7 +120,7 @@ export async function registerAction(
   const guestToken = await readGuestToken();
   await mergeGuestCollectionsToUser(user.id, guestToken);
 
-  // Send email verification (non-blocking — registration succeeds even if email fails)
+  // Send email verification (non-blocking â€” registration succeeds even if email fails)
   sendVerificationEmail(user.id, user.email, user.name).catch((err) =>
     console.error("[registerAction] Failed to send verification email:", err),
   );
@@ -135,7 +135,7 @@ export async function registerAction(
   return { ok: true, redirectTo: "/account" };
 }
 
-/* ── Forgot password ──────────────────────────────────────────────────────── */
+/* â”€â”€ Forgot password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 export type ForgotPasswordResult =
   | { ok: true; message: string }
@@ -167,11 +167,11 @@ export async function forgotPasswordAction(
 
   const user = await prisma.user.findUnique({ where: { email } });
 
-  // Always return ok:true — do NOT reveal whether the account exists.
+  // Always return ok:true â€” do NOT reveal whether the account exists.
   if (!user) {
     return {
       ok: true,
-      message: "Nếu tài khoản tồn tại, email hướng dẫn đặt lại mật khẩu đã được gửi.",
+      message: "Náº¿u tÃ i khoáº£n tá»“n táº¡i, email hÆ°á»›ng dáº«n Ä‘áº·t láº¡i máº­t kháº©u Ä‘Ã£ Ä‘Æ°á»£c gá»­i.",
     };
   }
 
@@ -196,18 +196,18 @@ export async function forgotPasswordAction(
   const { html, text } = buildResetPasswordEmail(resetUrl);
   await sendEmail({
     to: user.email,
-    subject: "Nike Store — Yêu cầu đặt lại mật khẩu",
+    subject: "Lumi Beauty â€” YÃªu cáº§u Ä‘áº·t láº¡i máº­t kháº©u",
     html,
     text,
   });
 
   return {
     ok: true,
-    message: "Nếu tài khoản tồn tại, email hướng dẫn đặt lại mật khẩu đã được gửi.",
+    message: "Náº¿u tÃ i khoáº£n tá»“n táº¡i, email hÆ°á»›ng dáº«n Ä‘áº·t láº¡i máº­t kháº©u Ä‘Ã£ Ä‘Æ°á»£c gá»­i.",
   };
 }
 
-/* ── Reset password ──────────────────────────────────────────────────────── */
+/* â”€â”€ Reset password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 export type ResetPasswordResult =
   | { ok: true; redirectTo: string }
@@ -240,15 +240,15 @@ export async function resetPasswordAction(
   });
 
   if (!resetToken) {
-    return { ok: false, message: "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn." };
+    return { ok: false, message: "LiÃªn káº¿t Ä‘áº·t láº¡i máº­t kháº©u khÃ´ng há»£p lá»‡ hoáº·c Ä‘Ã£ háº¿t háº¡n." };
   }
 
   if (resetToken.usedAt) {
-    return { ok: false, message: "Liên kết đặt lại mật khẩu đã được sử dụng." };
+    return { ok: false, message: "LiÃªn káº¿t Ä‘áº·t láº¡i máº­t kháº©u Ä‘Ã£ Ä‘Æ°á»£c sá»­ dá»¥ng." };
   }
 
   if (resetToken.expiresAt < new Date()) {
-    return { ok: false, message: "Liên kết đặt lại mật khẩu đã hết hạn. Vui lòng yêu cầu lại." };
+    return { ok: false, message: "LiÃªn káº¿t Ä‘áº·t láº¡i máº­t kháº©u Ä‘Ã£ háº¿t háº¡n. Vui lÃ²ng yÃªu cáº§u láº¡i." };
   }
 
   const hashed = await bcrypt.hash(password, 12);
@@ -267,7 +267,7 @@ export async function resetPasswordAction(
   return { ok: true, redirectTo: "/login?reset=1" };
 }
 
-/* ── Email verification ─────────────────────────────────────────────────── */
+/* â”€â”€ Email verification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 const VERIFY_TOKEN_EXPIRY_DAYS = 7;
 
@@ -287,7 +287,7 @@ async function sendVerificationEmail(userId: bigint, email: string, name: string
 
   await sendEmail({
     to: email,
-    subject: "Nike Store — Xác minh địa chỉ email",
+    subject: "Lumi Beauty â€” XÃ¡c minh Ä‘á»‹a chá»‰ email",
     html: emailHtml.html,
     text: emailHtml.text,
   });
@@ -302,7 +302,7 @@ export type VerifyEmailResult =
  * Single-use: token is deleted after use.
  */
 export async function verifyEmailAction(token: string): Promise<VerifyEmailResult> {
-  if (!token) return { ok: false, message: "Token không hợp lệ." };
+  if (!token) return { ok: false, message: "Token khÃ´ng há»£p lá»‡." };
 
   const verifyToken = await prisma.emailVerificationToken.findUnique({
     where: { token },
@@ -310,7 +310,7 @@ export async function verifyEmailAction(token: string): Promise<VerifyEmailResul
   });
 
   if (!verifyToken) {
-    return { ok: false, message: "Liên kết xác minh không hợp lệ hoặc đã hết hạn." };
+    return { ok: false, message: "LiÃªn káº¿t xÃ¡c minh khÃ´ng há»£p lá»‡ hoáº·c Ä‘Ã£ háº¿t háº¡n." };
   }
 
   if (verifyToken.user.emailVerifiedAt) {
@@ -318,7 +318,7 @@ export async function verifyEmailAction(token: string): Promise<VerifyEmailResul
   }
 
   if (verifyToken.expiresAt < new Date()) {
-    return { ok: false, message: "Liên kết xác minh đã hết hạn. Vui lòng yêu cầu gửi lại." };
+    return { ok: false, message: "LiÃªn káº¿t xÃ¡c minh Ä‘Ã£ háº¿t háº¡n. Vui lÃ²ng yÃªu cáº§u gá»­i láº¡i." };
   }
 
   await prisma.$transaction([
@@ -347,10 +347,10 @@ export async function resendVerificationEmailAction(): Promise<ResendVerificatio
   const { requireUser } = await import("@/lib/auth");
   const user = await requireUser().catch(() => null);
 
-  if (!user) return { ok: false, message: "Vui lòng đăng nhập để gửi lại email xác minh." };
+  if (!user) return { ok: false, message: "Vui lÃ²ng Ä‘Äƒng nháº­p Ä‘á»ƒ gá»­i láº¡i email xÃ¡c minh." };
 
   if (user.emailVerifiedAt) {
-    return { ok: true, message: "Email của bạn đã được xác minh." };
+    return { ok: true, message: "Email cá»§a báº¡n Ä‘Ã£ Ä‘Æ°á»£c xÃ¡c minh." };
   }
 
   const key = `verify:${user.id.toString()}`;
@@ -361,9 +361,10 @@ export async function resendVerificationEmailAction(): Promise<ResendVerificatio
 
   try {
     await sendVerificationEmail(user.id, user.email, user.name);
-    return { ok: true, message: "Email xác minh đã được gửi. Vui lòng kiểm tra hộp thư." };
+    return { ok: true, message: "Email xÃ¡c minh Ä‘Ã£ Ä‘Æ°á»£c gá»­i. Vui lÃ²ng kiá»ƒm tra há»™p thÆ°." };
   } catch (err) {
     console.error("[resendVerificationEmailAction]", err);
-    return { ok: false, message: "Không thể gửi email. Vui lòng thử lại sau." };
+    return { ok: false, message: "KhÃ´ng thá»ƒ gá»­i email. Vui lÃ²ng thá»­ láº¡i sau." };
   }
 }
+

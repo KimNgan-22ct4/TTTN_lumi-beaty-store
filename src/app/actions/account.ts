@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
@@ -28,7 +28,7 @@ export async function updateProfileAction(formData: FormData) {
   });
 
   revalidatePath("/account");
-  return { ok: true, message: "Cập nhật thông tin thành công!" };
+  return { ok: true, message: "Cáº­p nháº­t thÃ´ng tin thÃ nh cÃ´ng!" };
 }
 
 export async function addAddressAction(formData: FormData) {
@@ -66,13 +66,13 @@ export async function addAddressAction(formData: FormData) {
       postalCode: addr.postalCode || null,
       countryCode: "VN",
       isDefault,
-      label: addr.label || "Địa chỉ mới",
+      label: addr.label || "Äá»‹a chá»‰ má»›i",
       type: "shipping",
     },
   });
 
   revalidatePath("/account");
-  return { ok: true, message: "Địa chỉ đã được lưu!" };
+  return { ok: true, message: "Äá»‹a chá»‰ Ä‘Ã£ Ä‘Æ°á»£c lÆ°u!" };
 }
 
 export type AccountActionResult =
@@ -84,10 +84,10 @@ export async function deleteAddressAction(addressId: bigint): Promise<AccountAct
   try {
     await prisma.address.deleteMany({ where: { id: addressId, userId: user.id } });
   } catch {
-    return { ok: false, message: "Không thể xóa địa chỉ." };
+    return { ok: false, message: "KhÃ´ng thá»ƒ xÃ³a Ä‘á»‹a chá»‰." };
   }
   revalidatePath("/account");
-  return { ok: true, message: "Địa chỉ đã được xóa." };
+  return { ok: true, message: "Äá»‹a chá»‰ Ä‘Ã£ Ä‘Æ°á»£c xÃ³a." };
 }
 
 export async function setDefaultAddressAction(addressId: bigint): Promise<AccountActionResult> {
@@ -104,10 +104,10 @@ export async function setDefaultAddressAction(addressId: bigint): Promise<Accoun
       }),
     ]);
   } catch {
-    return { ok: false, message: "Không thể cập nhật địa chỉ mặc định." };
+    return { ok: false, message: "KhÃ´ng thá»ƒ cáº­p nháº­t Ä‘á»‹a chá»‰ máº·c Ä‘á»‹nh." };
   }
   revalidatePath("/account");
-  return { ok: true, message: "Địa chỉ mặc định đã được cập nhật." };
+  return { ok: true, message: "Äá»‹a chá»‰ máº·c Ä‘á»‹nh Ä‘Ã£ Ä‘Æ°á»£c cáº­p nháº­t." };
 }
 
 export async function cancelOrderAction(
@@ -117,7 +117,7 @@ export async function cancelOrderAction(
   const user = await requireUser();
   const orderIdRaw = String(formData.get("orderId") ?? "");
 
-  if (!orderIdRaw) return { ok: false, message: "ID đơn hàng không hợp lệ." };
+  if (!orderIdRaw) return { ok: false, message: "ID Ä‘Æ¡n hÃ ng khÃ´ng há»£p lá»‡." };
 
   const orderId = BigInt(orderIdRaw);
 
@@ -159,9 +159,9 @@ export async function cancelOrderAction(
   });
 
   if (result.type !== "OK" || !result.order) {
-    if (result.type === "NOT_FOUND") return { ok: false, message: "Không tìm thấy đơn hàng." };
-    if (result.type === "STATUS_CONFLICT") return { ok: false, message: "Chỉ đơn hàng ở trạng thái 'Chờ xử lý' mới có thể hủy." };
-    return { ok: false, message: "Lỗi không xác định." };
+    if (result.type === "NOT_FOUND") return { ok: false, message: "KhÃ´ng tÃ¬m tháº¥y Ä‘Æ¡n hÃ ng." };
+    if (result.type === "STATUS_CONFLICT") return { ok: false, message: "Chá»‰ Ä‘Æ¡n hÃ ng á»Ÿ tráº¡ng thÃ¡i 'Chá» xá»­ lÃ½' má»›i cÃ³ thá»ƒ há»§y." };
+    return { ok: false, message: "Lá»—i khÃ´ng xÃ¡c Ä‘á»‹nh." };
   }
 
   const cancelledOrder = result.order;
@@ -174,7 +174,7 @@ export async function cancelOrderAction(
     const customerName = addr ? [addr.firstName, addr.lastName].filter(Boolean).join(" ") : cancelledOrder.customerEmail;
     sendEmail({
       to: cancelledOrder.customerEmail,
-      subject: `Nike Store — Đơn hàng #${cancelledOrder.orderNumber} đã bị hủy`,
+      subject: `Lumi Beauty â€” ÄÆ¡n hÃ ng #${cancelledOrder.orderNumber} Ä‘Ã£ bá»‹ há»§y`,
       ...buildOrderCancelledEmail({
         orderNumber: cancelledOrder.orderNumber,
         name: customerName,
@@ -192,5 +192,6 @@ export async function cancelOrderAction(
     }).catch((err) => console.error("[cancelOrderAction] Email error:", err));
   }
 
-  return { ok: true, message: "Đơn hàng đã được hủy." };
+  return { ok: true, message: "ÄÆ¡n hÃ ng Ä‘Ã£ Ä‘Æ°á»£c há»§y." };
 }
+

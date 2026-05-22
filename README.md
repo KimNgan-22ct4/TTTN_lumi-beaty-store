@@ -132,26 +132,17 @@ npm run lint         # Lint code
 
 ---
 
-## Local development (original notes)
-2. If you use local PostgreSQL, the default connection in `env.example` is `postgresql://postgres:211004@127.0.0.1:5432/store_rebuild`.
-3. Import the converted PostgreSQL dump from `E:\TTTN\store_rebuild_postgres.sql`.
-4. Run `npm install`.
-5. Run `npm run dev`.
-
-The app uses Next.js 16, Prisma 7, and PostgreSQL.
-
-## Railway deployment
+## 🚂 Railway deployment
 
 Set these Railway Variables on the web service:
 
-- `DATABASE_URL`: PostgreSQL connection string from the Railway database service.
-- `AUTH_SECRET`: random 32+ character secret for sessions.
-- `NEXT_PUBLIC_BASE_URL`: `https://nike-store-production.up.railway.app`
-- Add email, VNPay, and media variables too if you use those features.
+- `DATABASE_URL`: PostgreSQL connection string from Railway database service.
+- `AUTH_SECRET`: random 32+ character string.
+- `NEXT_PUBLIC_BASE_URL`: `https://lumi-beauty-production.up.railway.app`
+- `EMAIL_FROM`: `Lumi Beauty <noreply@lumibeauty.vn>`
+- Add `RESEND_API_KEY` or SMTP vars if using real email (see `env.example`).
+- Add `VNPAY_TMN_CODE` + `VNPAY_HASH_SECRET` for payment.
 
-`railway.json` is configured to run `npm run railway:release` before each deploy. That release step now handles both common production cases:
-
-- Empty Railway database: runs `prisma migrate deploy` and creates the schema from `prisma/migrations/20260405000000_init`.
-- Existing database without Prisma history: verifies the schema matches `prisma/schema.prisma`, records the init migration as already applied, then deploys any newer migrations.
-
-If you want production data instead of an empty store, import your SQL dump into the Railway database before or after the first deploy.
+`railway.json` runs `npm run railway:release` before each deploy which handles:
+- Empty database → runs `prisma migrate deploy` to create the schema.
+- Existing database without Prisma history → records init migration, then deploys.

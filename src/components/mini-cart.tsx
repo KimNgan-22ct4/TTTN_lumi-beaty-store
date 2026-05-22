@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useLayoutEffect, useState } from "react";
+import { useActionState, useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Plus, Minus } from "lucide-react";
 import Link from "next/link";
@@ -43,21 +43,24 @@ function MiniCartItemRow({ item }: { item: CartItem }) {
     null,
   );
 
-  // Show error toast on failure
-  if (removeState && !removeState.ok) {
-    toastError(removeState.message);
-  }
-  if (updateState && !updateState.ok) {
-    toastError(updateState.message);
-  }
+  // Show error toast on failure / redirect on success
+  useEffect(() => {
+    if (!removeState) return;
+    if (removeState.ok && removeState.redirectTo) {
+      window.location.href = removeState.redirectTo;
+    } else if (!removeState.ok) {
+      toastError(removeState.message);
+    }
+  }, [removeState, toastError]);
 
-  // Redirect to cart on success (user left the product page)
-  if (removeState?.ok && removeState.redirectTo) {
-    window.location.href = removeState.redirectTo;
-  }
-  if (updateState?.ok && updateState.redirectTo) {
-    window.location.href = updateState.redirectTo;
-  }
+  useEffect(() => {
+    if (!updateState) return;
+    if (updateState.ok && updateState.redirectTo) {
+      window.location.href = updateState.redirectTo;
+    } else if (!updateState.ok) {
+      toastError(updateState.message);
+    }
+  }, [updateState, toastError]);
 
   const img = imageUrl(item.product.images[0]?.path);
 
@@ -135,6 +138,7 @@ export function MiniCart({ items, subTotal, onClose }: MiniCartProps) {
   const [mounted, setMounted] = useState(false);
 
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";

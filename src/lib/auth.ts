@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import { prisma } from "@/lib/prisma";
 
-const SESSION_COOKIE = "nike_store_session";
-const GUEST_COOKIE = "nike_guest";
+const SESSION_COOKIE = "lumi_beauty_session";
+const GUEST_COOKIE = "lumi_guest";
 
 type SessionPayload = {
   userId: string;
@@ -25,13 +25,13 @@ function getSecret() {
     // Warn once in development — do not use this string in production.
     if (!process.env._WARNED_AUTH_SECRET) {
       console.warn(
-        "[Nike Store] AUTH_SECRET is not set. " +
+        "[Lumi Beauty] AUTH_SECRET is not set. " +
         "Add it to .env.local to avoid security risk in production.\n" +
         "Example: AUTH_SECRET=$(openssl rand -base64 32)"
       );
       process.env._WARNED_AUTH_SECRET = "1";
     }
-    return new TextEncoder().encode("dev-only-nike-store-fallback-do-not-use-in-production");
+    return new TextEncoder().encode("dev-only-lumi-beauty-fallback-do-not-use-in-production");
   }
   return new TextEncoder().encode(secret);
 }

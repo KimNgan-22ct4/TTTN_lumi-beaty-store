@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createBannerAction, updateBannerAction, deleteBannerAction, type BannerResult } from "@/app/actions/admin-banners";
 import { useToast } from "@/components/toast-provider";
 
@@ -55,7 +56,10 @@ export function AdminBannerForm({ mode, initialValues }: Props) {
     }
   }
 
-  if (state) handleResult(state);
+  useEffect(() => {
+    if (state) handleResult(state);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   return (
     <form action={formAction} className="admin-form">
@@ -206,7 +210,7 @@ export function AdminBannerForm({ mode, initialValues }: Props) {
         <button type="submit" className="btn-primary" disabled={isPending}>
           {isPending ? "Đang lưu…" : mode === "create" ? "Tạo banner" : "Lưu thay đổi"}
         </button>
-        <a href="/admin/banners" className="btn-secondary">Hủy</a>
+        <Link href="/admin/banners" className="btn-secondary">Hủy</Link>
       </div>
     </form>
   );
@@ -234,7 +238,10 @@ export function AdminBannerDeleteForm({ bannerId }: { bannerId: string }) {
     }
   }
 
-  if (state) handleResult(state);
+  useEffect(() => {
+    if (state) handleResult(state);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   return (
     <form action={formAction}>

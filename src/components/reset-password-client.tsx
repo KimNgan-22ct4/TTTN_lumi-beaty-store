@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { resetPasswordAction, type ResetPasswordResult } from "@/app/actions/auth";
 
@@ -17,10 +17,13 @@ function ResetForm({ token }: { token: string }) {
   // Read token from URL on mount (client-side only)
   const [urlToken, setUrlToken] = useState(token);
 
-  if (state?.ok && state.redirectTo) {
-    if (typeof window !== "undefined") {
+  useEffect(() => {
+    if (state?.ok && state.redirectTo) {
       window.location.href = state.redirectTo;
     }
+  }, [state]);
+
+  if (state?.ok && state.redirectTo) {
     return (
       <div className="login-page">
         <div className="login-inner">

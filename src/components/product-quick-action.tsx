@@ -27,9 +27,11 @@ export function ProductAddToCart({
   );
 
   // Redirect on success
-  if (state?.ok && state.redirectTo) {
-    window.location.href = state.redirectTo;
-  }
+  useEffect(() => {
+    if (state?.ok && state.redirectTo) {
+      window.location.href = state.redirectTo;
+    }
+  }, [state]);
 
   return (
     <form action={action}>

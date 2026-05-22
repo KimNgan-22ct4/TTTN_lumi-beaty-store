@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
@@ -19,11 +19,11 @@ export async function placeOrderAction(
   formData: FormData,
 ): Promise<PlaceOrderResult> {
   const user = await getCurrentUser();
-  if (!user) return { ok: false, message: "Vui lòng đăng nhập để đặt hàng." };
+  if (!user) return { ok: false, message: "Vui lÃ²ng Ä‘Äƒng nháº­p Ä‘á»ƒ Ä‘áº·t hÃ ng." };
 
   const cart = await getCartData();
   if (!cart || cart.items.length === 0) {
-    return { ok: false, message: "Giỏ hàng trống." };
+    return { ok: false, message: "Giá» hÃ ng trá»‘ng." };
   }
 
   const parsed = contactInfoSchema.safeParse({
@@ -58,13 +58,13 @@ export async function placeOrderAction(
   const paymentStatus = isCod ? "pending" : "paid";
   const paymentMethodLabel =
     isVnpay
-      ? "VNPay — Thanh toán trực tuyến"
+      ? "VNPay â€” Thanh toÃ¡n trá»±c tuyáº¿n"
       : isBank
-      ? "Chuyển khoản ngân hàng"
-      : "Thanh toán khi nhận hàng (COD)";
-  const shippingMethodLabel = isBank || isVnpay ? "Miễn phí vận chuyển" : FREE_SHIPPING ? "Miễn phí vận chuyển" : "Giao hàng tiêu chuẩn";
+      ? "Chuyá»ƒn khoáº£n ngÃ¢n hÃ ng"
+      : "Thanh toÃ¡n khi nháº­n hÃ ng (COD)";
+  const shippingMethodLabel = isBank || isVnpay ? "Miá»…n phÃ­ váº­n chuyá»ƒn" : FREE_SHIPPING ? "Miá»…n phÃ­ váº­n chuyá»ƒn" : "Giao hÃ ng tiÃªu chuáº©n";
 
-  // Final stock check before order — catch any items that became unavailable since the last cart update
+  // Final stock check before order â€” catch any items that became unavailable since the last cart update
   const stockCheck = await checkCartStock(cart.id);
   if (!stockCheck.ok) return { ok: false, message: stockCheck.message };
 
@@ -80,9 +80,9 @@ export async function placeOrderAction(
     countryCode: "VN",
   };
 
-  // ── Atomic order-number generation ──────────────────────────────────────────
-  // Uses prisma.$transaction(async tx => {...}) so that all DB operations —
-  // including the raw SQL atomic counter increment — run in a single MySQL
+  // â”€â”€ Atomic order-number generation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Uses prisma.$transaction(async tx => {...}) so that all DB operations â€”
+  // including the raw SQL atomic counter increment â€” run in a single MySQL
   // transaction with InnoDB row-level locking. This eliminates the race
   // condition where two concurrent requests could get the same sequence number.
   const today = new Date();
@@ -99,7 +99,7 @@ export async function placeOrderAction(
       ON DUPLICATE KEY UPDATE \`value\` = \`value\` + 1
     `;
 
-    // Read the current value inside the transaction — InnoDB isolation ensures
+    // Read the current value inside the transaction â€” InnoDB isolation ensures
     // we get our own incremented value, not one from a concurrent request.
     const counterRow = await tx.setting.findUnique({
       where: { groupName_key: { groupName: "order_sequence", key: counterKey } },
@@ -148,9 +148,9 @@ export async function placeOrderAction(
       },
     });
 
-    // ── Inventory: decrement stock ──────────────────────────────────────────────
+    // â”€â”€ Inventory: decrement stock â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // For COD/bank: stock is decremented immediately on order creation.
-    // For VNPay: stock is NOT decremented here — only after successful payment callback.
+    // For VNPay: stock is NOT decremented here â€” only after successful payment callback.
     if (!isVnpay) {
       for (const item of cart.items) {
         if (!item.productVariantId) continue;
@@ -183,7 +183,7 @@ export async function placeOrderAction(
   revalidatePath("/cart");
   revalidatePath("/account");
 
-  // Send order confirmation email (non-blocking — fire-and-forget)
+  // Send order confirmation email (non-blocking â€” fire-and-forget)
   const baseUrl = getBaseUrl();
   const orderWithItems = await prisma.order.findUnique({
     where: { id: order.id },
@@ -203,7 +203,7 @@ export async function placeOrderAction(
     const customerName = addr ? [addr.firstName, addr.lastName].filter(Boolean).join(" ") : orderWithItems.customerEmail;
     sendEmail({
       to: orderWithItems.customerEmail,
-      subject: `Nike Store — Đơn hàng #${order.orderNumber} đã được tiếp nhận`,
+      subject: `Lumi Beauty â€” ÄÆ¡n hÃ ng #${order.orderNumber} Ä‘Ã£ Ä‘Æ°á»£c tiáº¿p nháº­n`,
       ...buildOrderConfirmationEmail({
         orderNumber: orderWithItems.orderNumber,
         name: customerName,
@@ -227,3 +227,4 @@ export async function placeOrderAction(
     orderNumber: order.orderNumber,
   };
 }
+

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useActionState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";
@@ -105,7 +105,10 @@ export function ProductReviews({ productId, reviews, stats, userLoggedIn }: Prop
     }
   }
 
-  if (state) handleResult(state);
+  useEffect(() => {
+    if (state) handleResult(state);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   const pct = (n: number) =>
     stats.count > 0 ? Math.round((n / stats.count) * 100) : 0;

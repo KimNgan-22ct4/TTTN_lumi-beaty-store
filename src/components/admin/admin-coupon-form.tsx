@@ -121,37 +121,19 @@ export function AdminCouponForm({ mode, initialValues }: Props) {
 
             <div className="form-field">
               <label htmlFor="cpn-value">Giá trị <span className="text-red-500">*</span></label>
-              <select
+              <input
+                type="number"
                 id="cpn-value"
                 name="value"
                 className="form-input"
                 defaultValue={initialValues?.value ?? ""}
+                placeholder="VD: 50000 (VND) hoặc 10 (%)"
+                min="1"
                 required
-              >
-                <option value="" disabled>Chọn giá trị</option>
-                <optgroup label="Phần trăm (%)">
-                  <option value="3">3%</option>
-                  <option value="5">5%</option>
-                  <option value="10">10%</option>
-                  <option value="15">15%</option>
-                  <option value="20">20%</option>
-                  <option value="25">25%</option>
-                  <option value="30">30%</option>
-                  <option value="40">40%</option>
-                  <option value="50">50%</option>
-                </optgroup>
-                <optgroup label="Giảm cố định (VND)">
-                  <option value="10000">10.000đ</option>
-                  <option value="20000">20.000đ</option>
-                  <option value="30000">30.000đ</option>
-                  <option value="50000">50.000đ</option>
-                  <option value="100000">100.000đ</option>
-                  <option value="150000">150.000đ</option>
-                  <option value="200000">200.000đ</option>
-                  <option value="300000">300.000đ</option>
-                  <option value="500000">500.000đ</option>
-                </optgroup>
-              </select>
+              />
+              <p className="form-hint">
+                Giảm cố định: nhập số VND (50000 = 50.000đ). Giảm %: nhập số phần trăm (10 = 10%).
+              </p>
             </div>
           </div>
         </div>

@@ -55,7 +55,9 @@ export async function createCouponAction(
     return { ok: false, message: `Mã "${data.code}" đã tồn tại.` };
   }
 
-  const valueBigInt = BigInt(Math.round(parseFloat(data.value)));
+  // For percent type, store as percent * 100 (e.g., 10% -> 1000)
+  const rawValue = parseFloat(data.value);
+  const valueBigInt = data.type === "percent" ? BigInt(Math.round(rawValue * 100)) : BigInt(Math.round(rawValue));
   const minSubtotal = data.minSubtotal ? BigInt(Math.round(parseFloat(data.minSubtotal))) : null;
   const maxDiscount = data.maxDiscount ? BigInt(Math.round(parseFloat(data.maxDiscount))) : null;
   const usageLimit = data.usageLimit ? parseInt(data.usageLimit, 10) : null;
@@ -139,7 +141,9 @@ export async function updateCouponAction(
     return { ok: false, message: `Mã "${data.code}" đã tồn tại.` };
   }
 
-  const valueBigInt = BigInt(Math.round(parseFloat(data.value)));
+  // For percent type, store as percent * 100 (e.g., 10% -> 1000)
+  const rawValue = parseFloat(data.value);
+  const valueBigInt = data.type === "percent" ? BigInt(Math.round(rawValue * 100)) : BigInt(Math.round(rawValue));
   const minSubtotal = data.minSubtotal ? BigInt(Math.round(parseFloat(data.minSubtotal))) : null;
   const maxDiscount = data.maxDiscount ? BigInt(Math.round(parseFloat(data.maxDiscount))) : null;
   const usageLimit = data.usageLimit ? parseInt(data.usageLimit, 10) : null;

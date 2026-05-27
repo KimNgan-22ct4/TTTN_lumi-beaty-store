@@ -20,11 +20,16 @@ async function ownerContext() {
   return { userId: null as bigint | null, guestToken: await ensureGuestToken() };
 }
 
-async function applyCouponOnCart(cartId: bigint, couponCode: string) {
+async function applyCouponOnCart(
+  cartId: bigint,
+  couponCode: string,
+  userId?: bigint | null,
+) {
   const coupon = await prisma.coupon.findUnique({
     where: { code: couponCode.toUpperCase() },
   });
 
+  // ── Validate coupon existence & status ──────────────────────────────────
   if (!coupon) return { ok: false, message: "Mã giảm giá không tồn tại." };
   if (!coupon.isActive) return { ok: false, message: "Mã giảm giá đã hết hiệu lực." };
   if (coupon.startsAt && coupon.startsAt > new Date()) {
@@ -34,6 +39,36 @@ async function applyCouponOnCart(cartId: bigint, couponCode: string) {
     return { ok: false, message: "Mã giảm giá đã hết hạn." };
   }
 
+  // ── Validate total usage limit ───────────────────────────────────────────
+  if (coupon.usageLimit != null) {
+    const totalUsed = await prisma.couponUsage.count({
+      where: { couponId: coupon.id },
+    });
+    if (totalUsed >= coupon.usageLimit) {
+      return { ok: false, message: "Mã giảm giá đã hết lượt sử dụng." };
+    }
+  }
+
+  // ── Validate per-user usage limit (yêu cầu đăng nhập) ──────────────────
+  if (coupon.usageLimitPerUser != null) {
+    if (!userId) {
+      return {
+        ok: false,
+        message: "Vui lòng đăng nhập để sử dụng mã giảm giá này.",
+      };
+    }
+    const userUsed = await prisma.couponUsage.count({
+      where: { couponId: coupon.id, userId },
+    });
+    if (userUsed >= coupon.usageLimitPerUser) {
+      return {
+        ok: false,
+        message: `Bạn đã dùng mã này ${coupon.usageLimitPerUser} lần (đã đạt giới hạn).`,
+      };
+    }
+  }
+
+  // ── Validate minimum subtotal ───────────────────────────────────────────
   const cart = await prisma.cart.findUnique({ where: { id: cartId } });
   if (!cart) return { ok: false, message: "Không tìm thấy giỏ hàng." };
 
@@ -43,6 +78,7 @@ async function applyCouponOnCart(cartId: bigint, couponCode: string) {
     return { ok: false, message: `Đơn hàng tối thiểu ${min}đ để dùng mã này.` };
   }
 
+  // ── Tính discount ────────────────────────────────────────────────────────
   let discount = 0n;
   if (coupon.type === "fixed") {
     discount = coupon.value;
@@ -76,7 +112,7 @@ export async function applyCouponAction(formData: FormData): Promise<CommerceAct
   if (!couponCode) return { ok: false, message: "Vui lòng nhập mã giảm giá." };
 
   const cart = await findOrCreateCart({ userId, guestToken });
-  const result = await applyCouponOnCart(cart.id, couponCode);
+  const result = await applyCouponOnCart(cart.id, couponCode, userId);
   revalidatePath("/cart");
 
   if (!result.ok) return { ok: false, message: result.message };
@@ -105,7 +141,7 @@ export async function applyCouponActionJSON(formData: FormData): Promise<{ ok: b
   if (!couponCode) return { ok: false, message: "Vui lòng nhập mã giảm giá." };
 
   const cart = await findOrCreateCart({ userId, guestToken });
-  const result = await applyCouponOnCart(cart.id, couponCode);
+  const result = await applyCouponOnCart(cart.id, couponCode, userId);
   revalidatePath("/cart");
   return result;
 }

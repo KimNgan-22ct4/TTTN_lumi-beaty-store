@@ -27,8 +27,9 @@ model User {
   posts              Post[]
   wishlists          Wishlist[]
   reviews            Review[]
-  passwordResetTokens    PasswordResetToken[]
+  passwordResetTokens     PasswordResetToken[]
   emailVerificationTokens EmailVerificationToken[]
+  couponUsages            CouponUsage[]
 
   @@index([role])
   @@index([legacyId])
@@ -330,6 +331,7 @@ model Order {
   user                User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
   items               OrderItem[]
   metaEntries         OrderMeta[]
+  couponUsages        CouponUsage[]
 
   @@index([status])
   @@index([paymentStatus])
@@ -386,25 +388,42 @@ model Address {
 }
 
 model Coupon {
-  id                BigInt    @id @default(autoincrement()) 
-  code              String    @unique
+  id                BigInt         @id @default(autoincrement())
+  code              String         @unique
   name              String?
-  description       String?   @db.Text
-  type              String    @default("fixed") @db.VarChar(30)
-  value             BigInt    @default(0) 
-  minSubtotal       BigInt?   @map("min_subtotal") 
-  maxDiscount       BigInt?   @map("max_discount") 
-  usageLimit        Int?      @map("usage_limit") 
-  usageLimitPerUser Int?      @map("usage_limit_per_user") 
-  isActive          Boolean   @default(true) @map("is_active")
-  startsAt          DateTime? @map("starts_at")
-  endsAt            DateTime? @map("ends_at")
+  description       String?        @db.Text
+  type              String         @default("fixed") @db.VarChar(30)
+  value             BigInt         @default(0)
+  minSubtotal       BigInt?        @map("min_subtotal")
+  maxDiscount       BigInt?        @map("max_discount")
+  usageLimit        Int?           @map("usage_limit")
+  usageLimitPerUser Int?           @map("usage_limit_per_user")
+  isActive          Boolean        @default(true) @map("is_active")
+  startsAt          DateTime?      @map("starts_at")
+  endsAt            DateTime?      @map("ends_at")
   meta              Json?
-  createdAt         DateTime? @map("created_at")
-  updatedAt         DateTime? @map("updated_at")
+  createdAt         DateTime?      @map("created_at")
+  updatedAt         DateTime?      @map("updated_at")
+  usages            CouponUsage[]
 
   @@index([isActive])
   @@map("coupons")
+}
+
+model CouponUsage {
+  id        BigInt    @id @default(autoincrement())
+  couponId  BigInt    @map("coupon_id")
+  userId    BigInt?   @map("user_id")
+  orderId   BigInt?   @map("order_id")
+  usedAt    DateTime  @default(now()) @map("used_at")
+  coupon    Coupon    @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  order     Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([couponId])
+  @@index([userId, couponId])
+  @@index([orderId])
+  @@map("coupon_usages")
 }
 
 model Setting {

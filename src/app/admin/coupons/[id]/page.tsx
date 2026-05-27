@@ -30,7 +30,7 @@ export default async function AdminCouponEditPage({ params }: { params: Promise<
     name: coupon.name ?? "",
     description: coupon.description ?? "",
     type: coupon.type,
-    value: String(coupon.value),
+    value: coupon.type === "percent" ? String(Number(coupon.value) / 100) : String(coupon.value),
     minSubtotal: coupon.minSubtotal != null ? String(Number(coupon.minSubtotal)) : "",
     maxDiscount: coupon.maxDiscount != null ? String(Number(coupon.maxDiscount)) : "",
     usageLimit: coupon.usageLimit != null ? String(coupon.usageLimit) : "",

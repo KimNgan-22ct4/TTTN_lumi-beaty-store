@@ -4836,6 +4836,14 @@ textarea {
   opacity: 0.95;
 }
 
+.home-hero__lead {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1rem, 2.1vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 38rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+
 /* Category row */
 .home-cat-row {
   display: grid;
@@ -5313,6 +5321,13 @@ textarea {
   text-transform: uppercase;
 }
 
+.home-promo__subtitle {
+  margin: 0 0 1.25rem;
+  max-width: 28rem;
+  line-height: 1.8;
+  color: #555;
+}
+
 .home-text-link {
   display: inline-flex;
   align-items: center;
@@ -5464,6 +5479,14 @@ textarea {
 }
 
 /* News */
+.home-news__intro {
+  margin: 1rem 0 1.75rem;
+  max-width: 54rem;
+  color: #555;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
 .home-news-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -5896,6 +5919,14 @@ textarea {
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #000;
+}
+
+.news-page__lead {
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  color: #555;
+  line-height: 1.8;
+  font-size: 1rem;
 }
 
 .news-page__crumb {

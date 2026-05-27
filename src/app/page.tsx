@@ -10,7 +10,10 @@ import {
   Star,
   Truck,
 } from "lucide-react";
-import { ProductAddToWishlist } from "@/components/product/product-quick-action";
+import {
+  ProductAddToCart,
+  ProductAddToWishlist,
+} from "@/components/product/product-quick-action";
 import { ProductCard } from "@/components/product/product-card";
 import { getHomeData, getTrendingProducts } from "@/lib/store";
 import { discountPercent, excerpt, formatCurrency, imageUrl } from "@/lib/utils";
@@ -24,12 +27,12 @@ export const metadata = {
 };
 
 const HERO_FALLBACK =
-  "https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?auto=format&fit=crop&w=1920&q=82";
+  "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1920&q=82";
 
 const FALLBACK_QUICK_CATS = [
-  { href: "/shop?category=skincare", label: "Skincare", Icon: Star },
-  { href: "/shop?category=serum-essence", label: "Serum", Icon: FlaskConical },
-  { href: "/shop?category=makeup", label: "Makeup", Icon: Sparkles },
+  { href: "/shop?category=skincare", label: "Chăm Sóc Da", Icon: Star },
+  { href: "/shop?category=serum-essence", label: "Tinh Chất", Icon: FlaskConical },
+  { href: "/shop?category=makeup", label: "Trang Điểm", Icon: Sparkles },
   { href: "/shop?category=fragrance", label: "Nước hoa", Icon: SprayCan },
 ] as const;
 
@@ -107,12 +110,18 @@ export default async function HomePage({
         {heroBanner?.link ? (
           <Link href={heroLink} className="home-hero__text">
             <h1 className="home-display home-hero__title">{heroTitle}</h1>
+            <p className="home-hero__lead">
+              Lumi Beauty mang đến mỹ phẩm chính hãng và bí quyết chăm sóc da chuyên sâu. Khám phá bộ sưu tập skincare, makeup và nước hoa phù hợp mọi làn da.
+            </p>
             <p className="home-hero__script">{heroSubtitle}</p>
             <span className="home-hero__cta">{heroCta}</span>
           </Link>
         ) : (
           <div className="home-hero__text">
             <h1 className="home-display home-hero__title">{heroTitle}</h1>
+            <p className="home-hero__lead">
+              Lumi Beauty mang đến mỹ phẩm chính hãng và bí quyết chăm sóc da chuyên sâu. Khám phá bộ sưu tập skincare, makeup và nước hoa phù hợp mọi làn da.
+            </p>
             <p className="home-hero__script">{heroSubtitle}</p>
             {heroBanner?.ctaText ? (
               <span className="home-hero__cta">{heroCta}</span>
@@ -221,6 +230,10 @@ export default async function HomePage({
                       <span className="home-badge-sale">-{pct}%</span>
                     ) : null}
                     <div className="home-flash-card__actions">
+                      <ProductAddToCart
+                        productId={product.id}
+                        variantId={product.variants?.[0]?.id}
+                      />
                       <ProductAddToWishlist
                         productId={product.id}
                         variantId={product.variants?.[0]?.id}
@@ -366,12 +379,15 @@ export default async function HomePage({
               </div>
             </div>
             <div className="home-promo__copy">
-              <p className="home-kicker">BST Skincare 2025</p>
+              <p className="home-kicker">Bộ sưu tập mỹ phẩm cao cấp</p>
               <h2 className="home-display home-promo__title">
-                TỎA SÁNG
+                Lựa chọn trang điểm
                 <br />
-                MỖI NGÀY
+                và dưỡng da 2025
               </h2>
+              <p className="home-promo__subtitle">
+                Những sản phẩm sang trọng, phù hợp phong cách hiện đại và làn da châu Á.
+              </p>
               <Link href="/shop" className="home-text-link">
                 Xem ngay
                 <ArrowRight size={16} />
@@ -386,7 +402,7 @@ export default async function HomePage({
         <div className="container-shell">
           <div className="home-row-head">
             <div>
-              <h2 className="home-display home-section-title">Skincare yêu thích</h2>
+              <h2 className="home-display home-section-title">Chăm Sóc Da Yêu Thích</h2>
               <p className="home-row-desc">
                 Những sản phẩm chăm sóc da được yêu thích nhất từ bộ sưu tập của chúng tôi.
               </p>
@@ -493,8 +509,11 @@ export default async function HomePage({
       <section className="home-section home-section--news">
         <div className="container-shell">
           <h2 className="home-display home-section-title home-section-title--center">
-            Beauty Blog
+            Blog Làm Đẹp
           </h2>
+          <p className="home-news__intro">
+            Cập nhật xu hướng skincare, makeup và review mỹ phẩm được yêu thích nhất. Tin tức chuyên sâu giúp bạn sành điệu hơn mỗi ngày.
+          </p>
           <div className="home-news-grid">
             {data.posts.slice(0, 2).map((post) => {
               const d = getStoryCardDisplay(post);

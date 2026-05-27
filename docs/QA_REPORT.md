@@ -3,7 +3,7 @@
 **Ngày QA lần 1:** 2026-05-22  
 **Ngày Final Hardening:** 2026-05-23  
 **Người thực hiện:** Claude Sonnet 4.6 (tự động)  
-**Repo:** `E:\TTTN\nike-store`  
+**Repo:** `E:\TTTN\lumi-beauty-store`  
 **Branch:** `main`
 
 ---
@@ -16,7 +16,7 @@
 | ESLint errors | **0** | **0** ✅ |
 | ESLint warnings | 40 | **0** ✅ |
 | Next.js build | ✅ Pass (40 routes) | ✅ Pass (41 routes) |
-| Nike/shoe refs còn sót | 0 (src/) | **0** (toàn repo) ✅ |
+| Legacy shop refs còn sót | 0 (src/) | **0** (toàn repo) ✅ |
 | Routes HTTP 200 | 10/10 | **40/41** ✅ (1 expected 404) |
 
 ---
@@ -63,10 +63,10 @@ Tất cả `<img>` tags thay bằng `<Image />` từ `next/image` trên 13+ file
 
 ---
 
-### 2.2 Full repo Nike/shoe scan (không chỉ src/)
+### 2.2 Full repo legacy-domain scan (không chỉ src/)
 
 ```
-Grep -ri "nike|shoe|sneaker|jordan|air.max|footwear|just.do.it" . 
+Grep legacy brand/domain keywords toàn repo
   (exclude: node_modules, .next, .git, *.lock, package-lock.json)
 ```
 
@@ -129,30 +129,30 @@ Chỉ có trong `QA_REPORT.md` và `BUGS.md` (tài liệu lịch sử — đúng
 
 ## 3. Lỗi tìm thấy và đã sửa
 
-### 3.1 Vòng QA 1 — Domain cleanup (Nike → Lumi Beauty)
+### 3.1 Vòng QA 1 — Domain cleanup (shop cũ → Lumi Beauty)
 
 | # | File | Nội dung cũ | Đã sửa thành |
 |---|---|---|---|
-| 1 | `src/lib/auth.ts` | Cookie `nike_store_session`, `nike_guest` | `lumi_beauty_session`, `lumi_guest` |
-| 2 | `src/lib/auth.ts` | Warning `[Nike Store] AUTH_SECRET…` + fallback `dev-only-nike-store-fallback…` | `[Lumi Beauty]` + `dev-only-lumi-beauty-fallback…` |
-| 3 | `src/lib/email.ts` | Header: `NIKE PERFORMANCE STORE` | Header: `LUMI BEAUTY` + tagline vàng |
-| 4 | `src/lib/email.ts` | Footer: `© Nike Performance Store` | `© Lumi Beauty` |
-| 5 | `src/lib/email.ts` | Comment `EMAIL_FROM — "Nike Store…"` | `"Lumi Beauty…"` |
-| 6 | `src/lib/email.ts` | Body: `Nike Performance Store` (×7) | `Lumi Beauty` (×7) |
-| 7 | `src/app/actions/account.ts` | Subject: `Nike Store — Đơn hàng…đã bị hủy` | `Lumi Beauty — …` |
-| 8 | `src/app/actions/admin.ts` | Subject: `Nike Store — Cập nhật đơn hàng…` | `Lumi Beauty — …` |
-| 9 | `src/app/actions/auth.ts` | Subject: `Nike Store — Yêu cầu đặt lại…` + `Xác minh…` | `Lumi Beauty — …` |
-| 10 | `src/app/actions/checkout.ts` | Subject: `Nike Store — Đơn hàng…đã được tiếp nhận` | `Lumi Beauty — …` |
-| 11 | `src/app/api/payment/vnpay/callback/route.ts` | Subject: `Nike Store — Thanh toán thành công!…` | `Lumi Beauty — …` |
-| 12 | `src/lib/post-display.ts` | Tags: `Sneaker`, `Street`, `Air Max`, `Basketball`, `Just Do It` | `K-Beauty`, `Serum`, `Skincare`, `SPF 50+`, `Dưỡng ẩm` |
+| 1 | `src/lib/auth.ts` | Cookie session/guest slug cũ | `lumi_beauty_session`, `lumi_guest` |
+| 2 | `src/lib/auth.ts` | Warning/fallback secret còn brand cũ | `[Lumi Beauty]` + `dev-only-lumi-beauty-fallback…` |
+| 3 | `src/lib/email.ts` | Header brand cũ | Header: `LUMI BEAUTY` + tagline vàng |
+| 4 | `src/lib/email.ts` | Footer brand cũ | `© Lumi Beauty` |
+| 5 | `src/lib/email.ts` | Comment `EMAIL_FROM` còn brand cũ | `"Lumi Beauty…"` |
+| 6 | `src/lib/email.ts` | Body email còn brand cũ | `Lumi Beauty` |
+| 7 | `src/app/actions/account.ts` | Subject email hủy đơn còn brand cũ | `Lumi Beauty — …` |
+| 8 | `src/app/actions/admin.ts` | Subject email cập nhật đơn còn brand cũ | `Lumi Beauty — …` |
+| 9 | `src/app/actions/auth.ts` | Subject email auth còn brand cũ | `Lumi Beauty — …` |
+| 10 | `src/app/actions/checkout.ts` | Subject email checkout còn brand cũ | `Lumi Beauty — …` |
+| 11 | `src/app/api/payment/vnpay/callback/route.ts` | Subject email thanh toán còn brand cũ | `Lumi Beauty — …` |
+| 12 | `src/lib/post-display.ts` | Tags domain cũ | `K-Beauty`, `Serum`, `Skincare`, `SPF 50+`, `Dưỡng ẩm` |
 | 13 | `src/lib/post-display.ts` | Categories: `Training`, `Bóng rổ`, `Chạy & đi bộ` | `Serum & Essence`, `Chống nắng`, `Nước hoa` |
-| 14 | `src/lib/post-display.ts` | Author fallback: `"Nike Editorial"` | `"Lumi Beauty Editorial"` |
+| 14 | `src/lib/post-display.ts` | Author fallback domain cũ | `"Lumi Beauty Editorial"` |
 | 15 | `src/lib/post-display.ts` | Hero images: gym/running photos | Beauty/skincare photos (Unsplash) |
-| 16 | `src/lib/env.ts` | Railway example URL: `nike-store-production.up.railway.app` | `lumi-beauty-production.up.railway.app` |
-| 17 | `src/app/globals.css` | Comment `/* Nike Swoosh SVG */` + class `.admin-logo-link--nike` | `/* LOGO */` + `.admin-logo-link--beauty` |
-| 18 | `package.json` | `"name": "store-rebuild-react"` | `"name": "lumi-beauty"` |
-| 19 | `BUGS.md` | Tiêu đề + nội dung Nike Air Max, Air Jordan slugs | Rewritten — Lumi Beauty bug tracker |
-| 20 | `README.md` | Legacy notes `store_rebuild`, `nike-store-production` | Đã xóa, cập nhật Railway URL |
+| 16 | `src/lib/env.ts` | Legacy Railway URL example | `lumi-beauty-store-production.up.railway.app` |
+| 17 | `src/app/globals.css` | Comment logo + class còn slug cũ | `/* LOGO */` + `.admin-logo-link--beauty` |
+| 18 | `package.json` | legacy package name | `"name": "lumi-beauty-store"` |
+| 19 | `BUGS.md` | Tiêu đề + nội dung domain cũ | Rewritten — Lumi Beauty bug tracker |
+| 20 | `README.md` | Legacy project/deploy notes | Đã xóa, cập nhật project slug và Railway URL |
 
 ### 3.2 Lỗi runtime / logic
 
@@ -195,7 +195,7 @@ Chỉ có trong `QA_REPORT.md` và `BUGS.md` (tài liệu lịch sử — đúng
 
 | # | Hạng mục | Chi tiết |
 |---|---|---|
-| 1 | Logo mới | SVG hoa cánh vàng thay Nike swoosh |
+| 1 | Logo mới | SVG hoa cánh vàng thay logo shop cũ |
 | 2 | Email templates | Header 2 dòng (tên thương hiệu + tagline vàng), footer "Tỏa sáng mỗi ngày" |
 | 3 | Admin color-size | Preset volume ml/g thay size giày; preset shade mỹ phẩm (Ruby Woo, Nude, v.v.) |
 | 4 | Blog/Stories | Categories + tags beauty (Skincare, K-Beauty, Serum, SPF 50+…), hero images beauty |
@@ -304,7 +304,7 @@ $node = "E:\TTTN\node24\node-v24.16.0-win-x64\node.exe"
 
 ```powershell
 $node = "E:\TTTN\node24\node-v24.16.0-win-x64\node.exe"
-Set-Location E:\TTTN\nike-store
+Set-Location E:\TTTN\lumi-beauty-store
 
 # Dev server
 & $node .\node_modules\next\dist\bin\next dev
@@ -355,7 +355,7 @@ Set-Location E:\TTTN\nike-store
 | `src/app/(store)/product/[slug]/page.tsx` | `<img>` → `<Image />` |
 | `src/app/(store)/stories/page.tsx` | `<img>` → `<Image />` |
 | `src/app/admin/banners/page.tsx` | `<img>` → `<Image />` |
-| `package.json` | name: lumi-beauty |
+| `package.json` | name: lumi-beauty-store |
 | `BUGS.md` | Rewritten |
 | `README.md` | Legacy section removed |
 

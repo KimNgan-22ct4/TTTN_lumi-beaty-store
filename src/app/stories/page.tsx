@@ -11,7 +11,7 @@ import {
 import { getPostsData } from "@/lib/store";
 
 export const metadata = {
-  title: "Beauty Blog — Lumi Beauty",
+  title: "Blog Làm Đẹp — Lumi Beauty",
   description: "Cập nhật xu hướng làm đẹp, tips skincare và câu chuyện từ Lumi Beauty.",
 };
 export const dynamic = "force-dynamic";
@@ -51,7 +51,10 @@ export default async function StoriesPage({
   return (
     <div className="news-page">
       <header className="news-page__masthead">
-        <h1 className="news-page__title">Tin tức</h1>
+        <h1 className="news-page__title">Tin tức & Mẹo Làm Đẹp</h1>
+        <p className="news-page__lead">
+          Cập nhật xu hướng skincare, makeup và review mỹ phẩm mới nhất dành cho phái đẹp.
+        </p>
         <nav className="news-page__crumb" aria-label="Breadcrumb">
           <Link href="/">Trang chủ</Link>
           <span aria-hidden> &gt; </span>

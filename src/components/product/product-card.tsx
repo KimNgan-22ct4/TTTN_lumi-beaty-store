@@ -165,10 +165,10 @@ function ProductCardCatalog({ product }: { product: ProductCardProps["product"] 
             <span className="product-card__badge product-card__badge--sale">-{pct}%</span>
           ) : null}
           {hot ? (
-            <span className="product-card__badge product-card__badge--hot">HOT</span>
+            <span className="product-card__badge product-card__badge--hot">NỔI BẬT</span>
           ) : null}
           {showNew ? (
-            <span className="product-card__badge product-card__badge--new">NEW</span>
+            <span className="product-card__badge product-card__badge--new">MỚI</span>
           ) : null}
         </div>
 

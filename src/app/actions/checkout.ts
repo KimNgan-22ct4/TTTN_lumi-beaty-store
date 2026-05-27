@@ -164,6 +164,23 @@ export async function placeOrderAction(
       }
     }
 
+    // ── Record coupon usage ──────────────────────────────────────────────────
+    if (cart.couponCode) {
+      const usedCoupon = await tx.coupon.findUnique({
+        where: { code: cart.couponCode },
+        select: { id: true },
+      });
+      if (usedCoupon) {
+        await tx.couponUsage.create({
+          data: {
+            couponId: usedCoupon.id,
+            userId: user.id,
+            orderId: newOrder.id,
+          },
+        });
+      }
+    }
+
     // Clear the cart
     await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
     await tx.cart.update({

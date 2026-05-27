@@ -35,7 +35,7 @@ export function getBaseUrl() {
   throw new Error(
     buildMissingEnvMessage(
       "NEXT_PUBLIC_BASE_URL",
-      "Set it to your public Railway domain, for example https://lumi-beauty-production.up.railway.app.",
+      "Set it to your public Railway domain, for example https://lumi-beauty-store-production.up.railway.app.",
     ),
   );
 }

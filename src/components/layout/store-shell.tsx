@@ -23,7 +23,7 @@ export async function StoreShell({
 
   const restNav = [
     { href: "/about", label: "Giới thiệu" },
-    { href: "/stories", label: "Beauty Blog" },
+    { href: "/stories", label: "Blog Làm Đẹp" },
     { href: "/contact", label: "Liên hệ" },
   ];
 
@@ -134,12 +134,12 @@ export async function StoreShell({
               <div>
                 <h4 className="footer-heading">Danh mục</h4>
                 <div className="footer-links">
-                  <Link href="/shop?category=skincare">Skincare</Link>
-                  <Link href="/shop?category=makeup">Makeup</Link>
-                  <Link href="/shop?category=serum-essence">Serum & Essence</Link>
-                  <Link href="/shop?category=cleanser">Cleanser</Link>
-                  <Link href="/shop?category=sunscreen">Sunscreen</Link>
-                  <Link href="/shop?category=fragrance">Fragrance</Link>
+                  <Link href="/shop?category=skincare">Chăm Sóc Da</Link>
+                  <Link href="/shop?category=makeup">Trang Điểm</Link>
+                  <Link href="/shop?category=serum-essence">Serum & Tinh Chất</Link>
+                  <Link href="/shop?category=cleanser">Sữa Rửa Mặt</Link>
+                  <Link href="/shop?category=sunscreen">Kem Chống Nắng</Link>
+                  <Link href="/shop?category=fragrance">Nước Hoa</Link>
                 </div>
               </div>
 
@@ -148,9 +148,9 @@ export async function StoreShell({
                 <div className="footer-links">
                   <Link href="/about">Câu chuyện thương hiệu</Link>
                   <Link href="/shop">Ưu đãi &amp; membership</Link>
-                  <Link href="/stories">Beauty Blog</Link>
+                  <Link href="/stories">Blog Làm Đẹp</Link>
                   <Link href="/search">Tìm kiếm</Link>
-                  <Link href="/wishlist">Wishlist</Link>
+                  <Link href="/wishlist">Yêu Thích</Link>
                 </div>
               </div>
 

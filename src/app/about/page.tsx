@@ -90,7 +90,7 @@ export default async function AboutPage() {
             <Heart size={22} strokeWidth={1.25} />
             <span className="about-page__quick-count">{counts.wishlistCount}</span>
           </span>
-          <span>Wishlist</span>
+          <span>Yêu Thích</span>
         </Link>
       </nav>
 

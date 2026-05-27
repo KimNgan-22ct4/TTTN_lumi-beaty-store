@@ -47,7 +47,7 @@ copy env.example .env
 Mở `.env` và kiểm tra — mặc định đã cấu hình sẵn cho local:
 
 ```env
-AUTH_SECRET=lumi-beauty-dev-secret-key-32-chars-ok
+AUTH_SECRET=lumi-beauty-store-dev-secret-key-32-chars-ok
 DATABASE_URL=postgresql://postgres:211004@127.0.0.1:5432/lumi_beauty
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
 EMAIL_PROVIDER=log
@@ -135,7 +135,7 @@ npm run lint         # Lint code
 ## 📁 Cấu trúc thư mục
 
 ```
-lumi-beauty/
+lumi-beauty-store/
 ├── docs/                   # Tài liệu kỹ thuật
 │   ├── BUGS.md             # Bug tracker
 │   └── QA_REPORT.md        # Báo cáo QA
@@ -171,7 +171,7 @@ Set these Railway Variables on the web service:
 
 - `DATABASE_URL`: PostgreSQL connection string from Railway database service.
 - `AUTH_SECRET`: random 32+ character string.
-- `NEXT_PUBLIC_BASE_URL`: `https://lumi-beauty-production.up.railway.app`
+- `NEXT_PUBLIC_BASE_URL`: `https://lumi-beauty-store-production.up.railway.app`
 - `EMAIL_FROM`: `Lumi Beauty <noreply@lumibeauty.vn>`
 - Add `RESEND_API_KEY` or SMTP vars if using real email (see `env.example`).
 - Add `VNPAY_TMN_CODE` + `VNPAY_HASH_SECRET` for payment.

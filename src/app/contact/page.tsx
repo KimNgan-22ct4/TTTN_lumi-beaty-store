@@ -8,13 +8,12 @@ export const metadata = {
   description: "Liên hệ với Lumi Beauty. Chúng tôi luôn sẵn sàng tư vấn làm đẹp và hỗ trợ bạn.",
 };
 
-/** Bản đồ demo — thay query hoặc iframe khi có địa chỉ cửa hàng thật */
+/** Bản đồ cửa hàng Lumi Beauty tại Đà Nẵng */
 const MAP_EMBED_SRC =
-  "https://www.google.com/maps?q=72+Le+Thanh+Ton+Ho+Chi+Minh&z=15&hl=vi&output=embed";
+  "https://www.google.com/maps?q=566+Nui+Thanh+Da+Nang&z=15&hl=vi&output=embed";
 
 const STORE = {
-  address:
-    "72 Lê Thánh Tôn, P. Bến Nghé, Q.1, TP. Hồ Chí Minh",
+  address: "566 Núi Thành, Đà Nẵng",
   phone: "(+84) 1900 6868",
   /** Chuẩn tel: — chỉ số và dấu + */
   phoneTel: "+8419006868",

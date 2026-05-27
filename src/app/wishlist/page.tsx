@@ -9,8 +9,8 @@ export default async function WishlistPage() {
   return (
     <div className="container-shell grid gap-6 px-0 py-6 md:gap-8 md:py-10">
       <section className="grid gap-3">
-        <span className="marketing-text">Saved list</span>
-        <h1 className="section-title">Wishlist</h1>
+        <span className="marketing-text">Danh sách đã lưu</span>
+        <h1 className="section-title">Yêu Thích</h1>
       </section>
 
       <WishlistPageClient

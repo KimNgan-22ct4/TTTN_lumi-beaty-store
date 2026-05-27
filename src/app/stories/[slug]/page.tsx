@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPostData(slug);
-  if (!data) return { title: "Beauty Blog — Lumi Beauty" };
+  if (!data) return { title: "Blog Làm Đẹp — Lumi Beauty" };
   return {
     title: `${data.post.title} — Lumi Beauty`,
     description: data.post.excerpt ?? undefined,

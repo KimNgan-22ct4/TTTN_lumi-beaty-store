@@ -9,13 +9,13 @@ Tài liệu theo dõi bug đã phát hiện và xử lý trong quá trình QA.
 | 1 | Hydration mismatch icon trái tim wishlist (fill/stroke/strokeWidth khác nhau server vs client) | `src/components/product-quick-action.tsx` | ✅ Fixed |
 | 2 | `CAST(... AS UNSIGNED)` — MySQL syntax không chạy trên PostgreSQL | `src/app/admin/reports/page.tsx` | ✅ Fixed |
 | 3 | `JSON_UNQUOTE(JSON_EXTRACT(...))` — MySQL JSON function, không có trong PostgreSQL | `src/app/admin/reports/page.tsx` | ✅ Fixed |
-| 4 | Cookie session name còn là `nike_store_session` / `nike_guest` | `src/lib/auth.ts` | ✅ Fixed |
-| 5 | Email templates header/footer/body còn "Nike Performance Store" | `src/lib/email.ts` | ✅ Fixed |
-| 6 | Email subjects trong actions còn "Nike Store —" | `src/app/actions/*.ts`, `src/app/api/payment/vnpay/callback/route.ts` | ✅ Fixed |
-| 7 | Blog/Stories sidebar categories và tags còn Nike/sports content | `src/lib/post-display.ts` | ✅ Fixed |
-| 8 | `package.json` name còn là `store-rebuild-react` | `package.json` | ✅ Fixed |
-| 9 | CSS class `.admin-logo-link--nike` còn tồn tại (comment trong globals.css) | `src/app/globals.css` | ✅ Fixed |
-| 10 | Railway URL example còn `nike-store-production.up.railway.app` | `src/lib/env.ts`, `README.md` | ✅ Fixed |
+| 4 | Cookie session name còn dùng slug shop cũ | `src/lib/auth.ts` | ✅ Fixed |
+| 5 | Email templates header/footer/body còn brand shop cũ | `src/lib/email.ts` | ✅ Fixed |
+| 6 | Email subjects trong actions còn brand shop cũ | `src/app/actions/*.ts`, `src/app/api/payment/vnpay/callback/route.ts` | ✅ Fixed |
+| 7 | Blog/Stories sidebar categories và tags còn nội dung domain cũ | `src/lib/post-display.ts` | ✅ Fixed |
+| 8 | `package.json` name còn dùng tên project cũ | `package.json` | ✅ Fixed |
+| 9 | CSS class logo còn dùng slug cũ | `src/app/globals.css` | ✅ Fixed |
+| 10 | Railway URL example còn dùng slug cũ | `src/lib/env.ts`, `README.md` | ✅ Fixed |
 
 ## Còn theo dõi
 

@@ -116,7 +116,7 @@ export default async function SearchPage({
             <section className="search-page__suggestions">
               <h2 className="search-page__suggestions-title">Gợi ý tìm kiếm</h2>
               <div className="search-page__suggestion-tags">
-                {["Skincare", "Serum", "Makeup", "Foundation", "Nước hoa", "Cleanser", "Sunscreen", "Dưỡng ẩm"].map((tag) => (
+                {["Chăm Sóc Da", "Serum", "Trang Điểm", "Kem Nền", "Nước hoa", "Sữa Rửa Mặt", "Kem Chống Nắng", "Dưỡng ẩm"].map((tag) => (
                   <Link
                     key={tag}
                     href={`/search?q=${encodeURIComponent(tag)}`}

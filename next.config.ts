@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  allowedDevOrigins: ["192.168.196.1"],
+  turbopack: {
+    root: __dirname,
+  },
 
   // Standalone output for Docker/Railway deployment
   output: "standalone",
